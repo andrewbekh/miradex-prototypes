@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_1" data-name="Слой 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #7a92ff;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect class="cls-1" x="246.86" y="57.06" width="10.67" height="194.11"/>
+    <rect class="cls-1" x="240.99" y="51.2" width="22.4" height="205.84"/>
+  </g>
+  <g>
+    <rect class="cls-1" x="7.42" y="57.06" width="10.67" height="194.11"/>
+    <rect class="cls-1" x="1.55" y="51.2" width="22.4" height="205.84"/>
+  </g>
+  <g>
+    <path class="cls-1" d="M172.86,244.29H42.47V67.25h130.39v177.04ZM53.14,233.62h109.05V77.92H53.14v155.7Z"/>
+    <path class="cls-1" d="M178.73,250.15H36.61V61.38h142.12v188.77ZM59.01,227.75h97.32V83.78H59.01v143.97Z"/>
+  </g>
+  <g>
+    <path class="cls-1" d="M292.58,244.29h-130.39V67.25h130.39v177.04ZM172.86,233.62h109.05V77.92h-109.05v155.7Z"/>
+    <path class="cls-1" d="M298.45,250.15h-142.12V61.38h142.12v188.77ZM178.73,227.75h97.32V83.78h-97.32v143.97Z"/>
+  </g>
+</svg>

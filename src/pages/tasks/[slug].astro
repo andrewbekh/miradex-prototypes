@@ -1,0 +1,71 @@
+---
+// Показ одной задачи: на компьютере рамка устройства и пояснения, на телефоне сразу сам прототип.
+import '../../styles/base.css';
+import { tasks, REPO } from '../../data/tasks';
+export const getStaticPaths = () => tasks.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+const { t } = Astro.props;
+const src = `/demos/${t.slug}/index.html`;
+const views = [['phone', 'Телефон'], ['tablet', 'Планшет, 1024'], ['desktop', 'Компьютер, 1440']];
+const start = t.view ?? 'phone';
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" /><title>{t.title}, MIRADEX</title>
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="v" data-start={start}>
+      <div class="v__side">
+        <a class="v__back" href="/tasks/">Все задачи</a>
+        <h1>{t.title}</h1>
+        <p>{t.why}</p>
+        <h2>Что нажать</h2>
+        <ol>{t.tryIt.map((x) => <li>{x}</li>)}</ol>
+        <a class="v__btn" id="full" href={src}>Открыть на весь экран</a>
+        <h2>Разработчику</h2>
+        <ul role="list" class="v__dev"><li><a href={`${REPO}/tree/main/public/demos/${t.slug}`}>Код и описание на GitHub</a></li><li><a href={`/demos/${t.slug}.zip`} download>Скачать архив</a></li></ul>
+      </div>
+      <script is:inline>if (matchMedia('(max-width: 767px)').matches) location.replace(document.getElementById('full').href);</script>
+      <div class="v__stage">
+        <div class="v__tabs" role="group" aria-label="Устройство">{views.map(([k, n]) => <button type="button" data-view={k} aria-pressed={k === start}>{n}</button>)}</div>
+        <div class="v__fit"><div class="v__dev2"><iframe src={src} title={t.title}></iframe></div></div>
+      </div>
+    </main>
+    <script is:inline>
+      (function () {
+        var S = { phone: [390, 800], tablet: [1024, 768], desktop: [1440, 900] };
+        var fit = document.querySelector('.v__fit'), d = document.querySelector('.v__dev2'), cur = document.querySelector('.v').dataset.start;
+        function draw() {
+          var s = S[cur], k = Math.min(1, (fit.clientWidth - 24) / (s[0] + 24), (fit.clientHeight - 8) / (s[1] + 24));
+          d.style.width = s[0] + 24 + 'px'; d.style.height = s[1] + 24 + 'px'; d.style.transform = 'translate(-50%,0) scale(' + k + ')';
+          d.style.borderRadius = cur === 'phone' ? '44px' : '20px'; d.firstElementChild.style.borderRadius = cur === 'phone' ? '32px' : '8px';
+          document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === cur); });
+        }
+        document.querySelector('.v__tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.dataset.view; draw(); } });
+        addEventListener('resize', draw); draw();
+      })();
+    </script>
+  </body>
+</html>
+<style>
+  body { background: var(--bg-grey); }
+  .v { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); height: 100dvh; }
+  .v__side { overflow: auto; padding: 40px 32px; background: #fff; }
+  .v__back { display: inline-block; padding: 8px 0; color: var(--link); margin-bottom: 24px; }
+  h1 { font-size: 32px; line-height: 1.2; font-weight: 500; text-transform: none; margin-bottom: 16px; }
+  h2 { font-size: 17px; font-weight: 500; text-transform: none; margin: 32px 0 8px; }
+  p, li { color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+  ol { padding-left: 20px; list-style: decimal; display: grid; gap: 8px; }
+  .v__btn { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 32px; border-radius: 8px; background: var(--c-blue); color: #fff; text-decoration: none; font-weight: 500; }
+  .v__btn:hover { background: var(--c-blue-hover); }
+  .v__dev a { color: var(--link); display: inline-block; padding: 6px 0; }
+  .v__stage { display: flex; flex-direction: column; min-width: 0; padding: 20px 0; gap: 16px; }
+  .v__tabs { display: flex; justify-content: center; gap: 4px; }
+  .v__tabs button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+  .v__tabs button[aria-pressed='true'] { background: #fff; font-weight: 500; }
+  .v__fit { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+  .v__dev2 { position: absolute; left: 50%; top: 0; padding: 12px; background: #222a34; transform-origin: top center; }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+</style>

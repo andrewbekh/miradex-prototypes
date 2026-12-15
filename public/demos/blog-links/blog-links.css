@@ -1,0 +1,11 @@
+/* Ссылки на блог в карточке товара: баннер одной статьи или лента из нескольких */
+.bl{display:grid;gap:20px}
+.bl__ban{position:relative;display:grid;align-content:end;justify-items:start;gap:8px;min-height:260px;padding:20px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--ink);isolation:isolate}
+.bl__ban>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s var(--ease)}
+.bl__ban::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(20 26 36/.9) 20%,rgb(20 26 36/.1) 90%)}
+.bl__ban b{font-size:22px;font-weight:500;line-height:1.2;max-width:24ch;text-wrap:balance}.bl__ban .btn{margin-top:8px}
+.bl__row{display:grid;grid-auto-flow:column;grid-auto-columns:min(76%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.bl__row::-webkit-scrollbar{display:none}
+.bl__c{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:var(--r-m);overflow:hidden;background:#fff;color:var(--ink)}
+.bl__c img{width:100%;aspect-ratio:3/2;object-fit:cover}.bl__c b{font-weight:500;line-height:1.3;padding:14px 16px 4px;text-wrap:pretty}.bl__c span{margin-top:auto;padding:8px 16px 16px;color:var(--blue-deep);font-weight:500;font-size:15px}
+@media (hover:hover){.bl__ban:hover>img{transform:scale(1.03)}.bl__c:hover span{text-decoration:underline;text-underline-offset:3px}}
+@media (min-width:960px){.bl__ban{min-height:340px;padding:32px}.bl__ban b{font-size:32px}.bl__row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:20px;margin:0;padding:0}}

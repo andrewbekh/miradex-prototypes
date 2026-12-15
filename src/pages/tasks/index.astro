@@ -1,0 +1,45 @@
+---
+// Список задач с живыми прототипами. Рабочая страница, с сайта на неё ссылок нет.
+import '../../styles/base.css';
+import logo from '../../assets/logo.svg?raw';
+import { groups } from '../../data/tasks';
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" /><title>MIRADEX, задачи</title>
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="t">
+      <span class="t__logo" set:html={logo} />
+      <h1>Задачи miradex.bg</h1>
+      <p class="t__lead">Каждая задача это работающий прототип. На телефоне откроется сразу на весь экран.</p>
+      {groups.map((g) => (
+        <section>
+          <h2>{g.title}</h2>
+          <ul role="list">{g.tasks.map((t) => (
+            <li><a href={`/tasks/${t.slug}/`}><span class="t__b"><b>{t.title}</b><span>{t.text}</span></span><span class:list={['t__s', { ok: t.status === 'Утверждено' }]}>{t.status}</span></a></li>
+          ))}</ul>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>
+<style>
+  body { background: var(--bg-grey); }
+  .t { max-width: 880px; margin: auto; padding: clamp(32px, 6vw, 80px) 20px 96px; }
+  .t__logo { display: block; width: 140px; color: var(--c-ink); margin-bottom: 40px; }
+  .t__logo :global(svg) { width: 100%; height: auto; display: block; }
+  h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 500; line-height: 1.2; text-transform: none; }
+  .t__lead { margin-top: 12px; color: var(--text-muted); max-width: 56ch; }
+  section { margin-top: 48px; }
+  h2 { font-size: 20px; font-weight: 500; text-transform: none; margin-bottom: 12px; }
+  ul { display: grid; gap: 8px; }
+  a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 20px; border-radius: 12px; background: #fff; color: var(--text); text-decoration: none; transition: background .2s; }
+  a:hover { background: #eef2ff; }
+  .t__b { display: grid; gap: 2px; } .t__b b { font-weight: 500; font-size: 18px; } .t__b span { color: var(--text-muted); font-size: 15px; line-height: 1.4; }
+  .t__s { flex: none; padding: 4px 10px; border-radius: 4px; background: #eef2ff; color: var(--c-blue-deep); font-size: 13px; } .t__s.ok { background: var(--c-mint); color: var(--c-ink); }
+  @media (max-width: 600px) { a { flex-direction: column; align-items: flex-start; gap: 10px; } }
+</style>

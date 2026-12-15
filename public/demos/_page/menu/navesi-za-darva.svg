@@ -1,0 +1,21 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2301_2)">
+<rect x="-6.92097e-07" y="-5.52144e-08" width="1" height="20" fill="#7A9BFF"/>
+<rect x="-1.08032e-07" y="-1.66893e-06" width="19" height="1" fill="#7A9BFF"/>
+<rect x="-1.08032e-07" y="2" width="19" height="1" fill="#7A9BFF"/>
+<rect x="-1.08032e-07" y="4" width="19" height="1" fill="#7A9BFF"/>
+<rect x="-1.08032e-07" y="19" width="19" height="1" fill="#7A9BFF"/>
+<rect x="19" y="-5.52144e-08" width="1" height="20" fill="#7A9BFF"/>
+<rect x="2.5" y="16.5" width="3" height="3" stroke="#7A9BFF"/>
+<rect x="8.5" y="16.5" width="3" height="3" stroke="#7A9BFF"/>
+<rect x="5.5" y="13.5" width="3" height="3" stroke="#7A9BFF"/>
+<rect x="11.5" y="13.5" width="3" height="3" stroke="#7A9BFF"/>
+<rect x="8.5" y="10.5" width="3" height="3" stroke="#7A9BFF"/>
+<rect x="14.5" y="16.5" width="3" height="3" stroke="#7A9BFF"/>
+</g>
+<defs>
+<clipPath id="clip0_2301_2">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

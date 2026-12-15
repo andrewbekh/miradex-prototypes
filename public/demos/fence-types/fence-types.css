@@ -1,0 +1,33 @@
+/* Те же стандарты, что на странице "Компания". Второе значение от 960 px. */
+:root{
+  --s-section:64px;  /* 96  от содержимого до линии раздела и от линии до заголовка: половина сверху, половина снизу */
+  --s-title:16px;    /* 20  заголовок и текст */
+  --s-info:32px;     /* 48  текст и инфографика */
+  --s-item:24px;     /* 40  между пунктами */
+  --s-media:24px;    /* 48  текст и схема */
+  --s-icon:16px;     /* 16  иконка и текст пункта */
+  --s-tight:4px;     /* 8   заголовок пункта и его текст */
+}
+@media (min-width:960px){:root{--s-section:96px;--s-title:20px;--s-info:48px;--s-item:40px;--s-media:48px;--s-tight:8px}}
+.ft{display:grid;column-gap:var(--s-media);padding-block:calc(var(--s-section)/2);border-top:1px solid var(--line);scroll-margin-top:56px}
+.ft:first-of-type{border:0;padding-top:8px}
+.ft h2{font-size:24px}.ft__t{margin-top:var(--s-title);max-width:62ch}
+.ft__img{width:100%;height:auto;aspect-ratio:1/1.06;object-fit:cover;max-width:420px;margin:var(--s-media) auto 0;border-radius:var(--r-m);background:#fff}
+.ft__i{margin-top:var(--s-info)}
+.ft__i summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--blue-deep);font-weight:500;cursor:pointer;list-style:none}.ft__i summary::-webkit-details-marker{display:none}
+.ft__i summary::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.ft__i[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.ft__l{display:grid;gap:var(--s-item)}.ft__i[open] summary{margin-bottom:16px}
+.ft__l li{display:grid;grid-template:auto 1fr/40px 1fr;column-gap:var(--s-icon)}
+.ft__l .ic{grid-row:1/3;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r-m);background:var(--blue-soft)}
+.ft__l h3{font-size:17px;line-height:1.3;margin-bottom:var(--s-tight);padding-top:1px}
+@media (max-width:959px){.ft__i{margin-top:16px}}
+@media (min-width:960px){
+  .ft{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto 1fr;scroll-margin-top:72px}
+  .ft h2{font-size:40px}.ft__t{font-size:18px}
+  .ft__img{grid-column:2;grid-row:1/4;margin:0;max-width:none;position:sticky;top:96px}
+  .ft__i summary{display:none}.ft__l{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+/* "Было": значения сняты с miradex.bg/vidove-ogradi 15.12.2026 */
+.was .ft{padding-block:0 48px;scroll-margin-top:0}.was .ft__i{margin-top:10px}.was .ft__l li{display:block}.was .ft__l .ic{width:24px;height:24px;background:none;margin-bottom:20px}.was .ft__l h3{margin-bottom:8px}
+@media (max-width:959px){.was .ft__img{display:none}.was .ft__t{margin-top:24px}}
+@media (min-width:960px){.was .ft__l{gap:64px 32px}.was .ft__img{position:static}}

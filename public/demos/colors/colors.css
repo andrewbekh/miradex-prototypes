@@ -1,0 +1,24 @@
+/* Плитки цветов */
+.colors{display:grid;gap:16px}
+.colors__head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--ink);font-weight:500}
+.colors__head span{font-weight:400;color:var(--grey);text-align:right}
+.colors__tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.colors__tabs::-webkit-scrollbar{display:none}
+.colors__tab{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:#eceff3;color:var(--ink);font-size:14px;transition:background .2s,color .2s}
+.colors__tab[aria-pressed=true]{background:var(--blue);color:#fff}
+.colors__list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.colors__tile{position:relative;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;background:#fff}
+.colors__tile img{width:100%;height:100%;object-fit:cover;transition:transform .25s var(--ease),border-radius .25s}
+.colors__tile[aria-current=true]{box-shadow:inset 0 0 0 3px var(--blue)}
+.colors__tile[aria-current=true] img{transform:scale(.82);border-radius:6px}
+.colors__more{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-m);background:var(--blue-soft);color:var(--blue-deep);font-weight:500}
+.colors__covers{display:grid;gap:8px}
+.colors__cover{display:grid;grid-template-columns:20px 1fr auto;gap:2px 12px;align-items:center;text-align:left;padding:12px 14px;border-radius:var(--r-m);background:#fff;color:var(--ink)}
+.colors__cover i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #c3cad6;transition:box-shadow .2s}
+.colors__cover[aria-current=true]{background:var(--blue-soft)}
+.colors__cover[aria-current=true] i{box-shadow:inset 0 0 0 6px var(--blue)}
+.colors__cover small{grid-column:2;font-size:13px;color:var(--grey)}
+.colors__cover b{grid-row:1/3;grid-column:3;font-weight:500;text-align:right;white-space:nowrap}
+.colors__cover s{display:block;font-weight:400;font-size:13px;color:var(--grey)}
+@media (hover:hover){.colors__tile:hover img{transform:scale(1.08)}.colors__tile[aria-current=true]:hover img{transform:scale(.82)}}
+@media (min-width:960px){.colors__list{grid-template-columns:repeat(7,1fr)}.colors__tabs{margin:0;padding:0}}

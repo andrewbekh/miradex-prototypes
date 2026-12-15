@@ -1,0 +1,9 @@
+/* Навигация по якорям. --stick это высота того, что уже прилипло сверху (корзина), по умолчанию 0 */
+.anchors{position:sticky;top:var(--stick,0px);z-index:20;margin:16px -16px 0;background:var(--bg);border-bottom:1px solid var(--line);transition:top .25s var(--ease)}
+.anchors__row{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:8px;max-width:1312px;margin:auto}
+.anchors__row::-webkit-scrollbar{display:none}
+.anchors a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;font-weight:500;font-size:15px;color:var(--grey);position:relative;transition:color .2s}
+.anchors a::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--blue);transform:scaleX(0);transition:transform .25s var(--ease)}
+.anchors a[aria-current=true]{color:var(--ink)}.anchors a[aria-current=true]::after{transform:none}
+[data-slot=anchors]{display:contents}
+@media (min-width:960px){.anchors{margin-inline:-12px}.anchors__row{padding:0}}

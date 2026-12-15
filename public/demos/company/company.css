@@ -1,0 +1,41 @@
+/* Стандарты отступов. Телефон, от 960 px второе значение.
+   Все размеры кратны 4 и живут только здесь. */
+:root{
+  --s-section:64px;   /* 96  между разделами */
+  --s-eyebrow:8px;    /* 12  метка и заголовок */
+  --s-title:16px;     /* 20  заголовок и вводный текст */
+  --s-info:32px;      /* 48  текст и инфографика */
+  --s-item:24px;      /* 40  между пунктами инфографики */
+  --s-media:24px;     /* 48  текст и фото */
+  --s-icon:16px;      /* 16  иконка и текст пункта */
+  --s-tight:4px;      /* 8   заголовок пункта и его текст */
+  --s-par:12px;       /* 16  между абзацами */
+}
+@media (min-width:960px){:root{--s-section:96px;--s-eyebrow:12px;--s-title:20px;--s-info:48px;--s-item:40px;--s-media:48px;--s-tight:8px;--s-par:16px}}
+.co{padding-bottom:var(--s-section)}
+.co section{padding-top:var(--s-section)}
+.co h1{font-size:28px}.co h2{font-size:24px}
+.co .lead{margin-top:var(--s-title);max-width:62ch}
+.co .eyebrow{color:var(--blue-deep);font-weight:500;margin-bottom:var(--s-eyebrow)}
+.co .ph{width:100%;object-fit:cover;border-radius:var(--r-m);aspect-ratio:3/2}
+.co__hero{margin-top:var(--s-media)}
+.co .two{display:grid;gap:var(--s-media)}
+.info{display:grid;gap:var(--s-item);margin-top:var(--s-info)}
+.info li{display:grid;grid-template:auto 1fr/40px 1fr;column-gap:var(--s-icon)}
+.info .ic{grid-row:1/3;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r-m);background:var(--blue-soft)}
+.info h3{font-size:17px;min-height:0;line-height:1.3;margin-bottom:var(--s-tight);padding-top:1px}
+.txt p+p{margin-top:var(--s-par)}.txt{margin-top:var(--s-title)}
+.co strong{font-weight:500;color:var(--ink)}
+@media (min-width:640px){.info{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media (min-width:960px){
+  .co h1{font-size:48px}.co h2{font-size:40px}.co .lead{font-size:20px}
+  .co .two{grid-template-columns:1fr 1fr;align-items:center}.info{grid-template-columns:repeat(3,1fr);column-gap:48px}.co .flip>:first-child{order:2}
+  .co__hero{aspect-ratio:2.4!important}
+}
+/* "Было": значения сняты с miradex.bg/company 15.12.2026 */
+.was .info{margin-top:10px;gap:32px}.was .info li{display:block}.was .info .ic{background:none;width:24px;height:24px;margin-bottom:16px}.was .info h3{margin-bottom:8px}
+.was .co section{padding-top:96px}.was .eyebrow{margin-bottom:8px}.was .lead{margin-top:24px}
+@media (min-width:960px){.was .adv{display:grid;grid-template-columns:652px 1fr;column-gap:76px}.was .adv .two{display:contents}.was .adv .two>:last-child{grid-row:1/3;grid-column:2;height:100%;max-height:952px}.was .adv .info{grid-template-columns:304px 304px;gap:64px 44px}.was .info .ic{margin-bottom:20px}.was .eyebrow{margin-bottom:12px}.was .lead{margin-top:20px}}
+/* линейка */
+.gap{position:absolute;z-index:50;background:rgb(209 88 79/.22);color:#8f2d26;font:500 12px/1 'CoFo Sans',Arial,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:none;white-space:nowrap}
+.gap b{font-weight:500;background:#fff;border-radius:3px;padding:2px 4px;position:absolute;right:4px}
