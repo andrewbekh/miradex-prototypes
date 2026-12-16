@@ -15,11 +15,14 @@
     S.$('.cartbar__p', bar).innerHTML = S.eur(S.total()) + (o ? `<s>${S.eur(o)}</s>` : '');
     btn.textContent = 'Добави';
   }
-  new IntersectionObserver(([e]) => {
-    const on = !e.isIntersecting && e.boundingClientRect.top < 0; // только когда кнопка ушла вверх, а не пока до неё не доскроллили
+  // считаем при прокрутке, а не через IntersectionObserver: при резком переходе вниз он пропускает момент, когда кнопка ушла вверх
+  let on = null;
+  const check = () => {
+    const now = main.getBoundingClientRect().bottom < 0; if (now === on) return; on = now;
     bar.classList.toggle('on', on);
     document.documentElement.style.setProperty('--stick', on ? bar.offsetHeight + 'px' : '0px');
-  }).observe(main);
+  };
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
   S.on('cart', () => { btn.textContent = 'Добавено'; clearTimeout(bar._t); bar._t = setTimeout(() => { btn.textContent = 'Добави'; }, 2000); });
   S.on('product', draw); S.on('price', draw); S.on('ready', draw);
 })();

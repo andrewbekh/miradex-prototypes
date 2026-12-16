@@ -17,6 +17,8 @@
   const fenceInfo = () => { const s = sec(), t = R($('.ft__t', s)), m = R($('.ft__img', s)), d = R($('.ft__i', s)), up = m.width && m.left < t.right ? m.bottom : t.bottom; return [[d.left, Math.min(d.width, t.width), up, d.top], ...($('.ft__i', s).open ? below($$('.ft__l li', s)) : [])]; };
   const fenceLine = () => { const s = sec(), h = R($('h2', s)), p = [...s.parentElement.querySelectorAll('.ft')][0], last = Math.max(...$$($('.ft__i', p).open ? '.ft__l li,.ft__i,.ft__img' : '.ft__i,.ft__img', p).map((e) => R(e).bottom)); return [[h.left, R(s).width, last, R(s).top], [h.left, R(s).width, R(s).top + s.clientTop, h.top, 1]]; };
 
+  const lines = () => $$('.descr li').map((p) => { const b = R(p), h = parseFloat(getComputedStyle(p).lineHeight); return [b.left, b.width, b.top + h, b.top + 2 * h]; }); // вторая строка текста
+
   /* el: что подсветить (можно несколько), go: подготовить страницу, fixed: элемент уже на экране, undo: вернуть как было */
   const F = {
     colors: { el: '.colors' },
@@ -46,6 +48,7 @@
     'space-fence': { el: '.ft:nth-of-type(2) .ft__i', gaps: fenceInfo, go: () => { const d = $('.ft__i', sec()); d.dataset.was = d.open ? 1 : ''; d.open = true; }, undo: () => { const d = $('.ft__i', sec()); d.open = !!d.dataset.was; } },
     'space-line': { el: '.ft:nth-of-type(2) h2', gaps: fenceLine },
     'space-scheme': { el: ['.ft .ft__t', '.ft .ft__img'] },
+    'space-text': { el: '.descr ul', gaps: lines },
     'space-terra': { el: '.form-calculator__row', gaps: terra }
   };
 

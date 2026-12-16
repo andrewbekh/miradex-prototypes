@@ -1,5 +1,5 @@
 /* Навигация по якорям. --stick это высота того, что уже прилипло сверху (корзина), по умолчанию 0 */
-.anchors{position:sticky;top:var(--stick,0px);z-index:20;margin:16px -16px 0;background:var(--bg);border-bottom:1px solid var(--line);transition:top .25s var(--ease)}
+.anchors{position:sticky;top:var(--stick,0px);z-index:20;margin:16px -16px 0;background:var(--bg);border-bottom:1px solid var(--line);transition:top .25s var(--ease),transform .25s var(--ease),visibility .25s}
 .anchors__row{display:flex;overflow:auto hidden;scrollbar-width:none;padding-inline:6px;max-width:1312px;margin:auto}
 .anchors__row::-webkit-scrollbar{display:none}
 .anchors a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 10px;font-weight:500;font-size:15px;color:var(--grey);position:relative;transition:color .2s}
@@ -12,3 +12,9 @@
 .up.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s}
 .up:hover{background:#6d8ef2}
 @media (min-width:960px){.up{right:32px;bottom:32px}}
+/* ниже разделов о товаре: лента прячется, шапка сайта возвращается, корзина стоит под ней */
+.past .anchors{visibility:hidden;transform:translateY(-101%)}
+.hdr-free.past .hdr{position:sticky;top:0;z-index:30;animation:hdr-in .25s var(--ease)}
+.past .cartbar{top:57px}
+@keyframes hdr-in{from{transform:translateY(-101%)}}
+@media (min-width:960px){.past .cartbar{top:73px}}

@@ -1,0 +1,3 @@
+/* Межстрочный интервал коротких текстов: 22 px при кегле 16 px. У длинных текстов остаётся 1.5 */
+:root{--lh-short:1.375}
+.terms p,.help p,.guide span,.note,.calc__ex dt,.descr li{line-height:var(--lh-short)}

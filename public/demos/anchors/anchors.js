@@ -33,7 +33,10 @@
   addEventListener('scroll', () => up.classList.toggle('on', scrollY > innerHeight), { passive: true });
   addEventListener('scrollend', () => { lock = 0; });
   addEventListener('wheel', () => { lock = 0; }, { passive: true }); addEventListener('touchstart', () => { lock = 0; }, { passive: true });
+  /* после последнего раздела лента больше не нужна: прячем её и возвращаем шапку сайта над липкой корзиной */
+  const past = () => document.body.classList.toggle('past', secs[secs.length - 1].getBoundingClientRect().bottom <= stick() + nav.offsetHeight + 80);
   addEventListener('scroll', () => {
+    past();
     if (Date.now() < lock) return;
     const y = stick() + nav.offsetHeight + 80; let i = -1;
     secs.forEach((s, k) => { if (s.getBoundingClientRect().top + Math.max(0, pad(s)) <= y) i = k; });

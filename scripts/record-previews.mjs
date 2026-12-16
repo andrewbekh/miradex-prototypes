@@ -47,6 +47,7 @@ const V = {
   'space-fence': { page: 'fence-types', ...wide('title') },
   'space-line': { page: 'fence-types', ...wide('center') },
   'space-scheme': { page: 'fence-types', ...spacing(480, 'title') },
+  'space-text': { page: 'product-card', ...spacing(390, 64) },
   'space-terra': { page: 'form-spacing', ...spacing(440, 64) },
 };
 
@@ -57,7 +58,7 @@ for (const [id, v] of Object.entries(V)) {
   const p = await b.newPage(); await p.setViewport({ width: W, height: H, deviceScaleFactor: dsf, isMobile: touch, hasTouch: touch });
   await p.goto(base + v.page + '/index.html', { waitUntil: 'networkidle2' }); await p.evaluate(() => document.fonts.ready);
   await p.addStyleTag({ url: base + '_show/show.css' }); await p.addScriptTag({ url: base + '_show/show.js' });
-  const k = (v.crop?.[1] ?? W) / 390, bars = v.bars ? '' : '.hdr,.top,.anchors,.up,.tabbar,.chat{display:none!important}.cat__bar{position:static!important}.pr__tabs{top:0!important}';
+  const k = (v.crop?.[1] ?? W) / 390, bars = v.bars ? '' : '.hdr,.top,.anchors,.cartbar,.up,.tabbar,.chat{display:none!important}.cat__bar{position:static!important}.pr__tabs{top:0!important}';
   await p.addStyleTag({ content: bars + `button:focus-visible,a:focus-visible,.cs input:focus-visible+*{outline:none!important}.rc{position:fixed;z-index:2147483600;left:0;top:0;width:${34 * k}px;height:${34 * k}px;margin:${-17 * k}px;border-radius:50%;background:rgb(34 42 52/.42);box-shadow:0 0 0 ${2 * k}px rgb(255 255 255/.8);pointer-events:none;opacity:0;transition:transform .38s cubic-bezier(.3,.6,.2,1),opacity .2s}.rl{position:fixed;z-index:2147483600;left:${(v.crop?.[0] ?? 0) + (v.crop?.[1] ?? W) / 2}px;transform:translateX(-50%);bottom:${16 * k}px;box-shadow:0 ${4 * k}px ${20 * k}px rgb(20 26 36/.25);padding:${8 * k}px ${16 * k}px;border-radius:999px;color:#fff;font:500 ${22 * k}px/1.2 'CoFo Sans',Arial}.rec-move .info,.rec-move .ft,.rec-move .ft *,.rec-move .form-calculator__row,.rec-move .adv,.rec-move .lead,.rec-move .adv *{transition:margin .8s cubic-bezier(.5,0,.2,1),padding .8s cubic-bezier(.5,0,.2,1),gap .8s cubic-bezier(.5,0,.2,1)!important}.sh-gap b{font-size:${15 * k}px;padding:${4 * k}px ${7 * k}px}::-webkit-scrollbar{display:none}` });
   await p.evaluate((W) => { const c = document.createElement('div'); c.className = 'rc'; c.style.transform = `translate(${W * 0.75}px,${W * 0.9}px)`; document.body.append(c); }, W);
   const t = {
@@ -74,7 +75,7 @@ for (const [id, v] of Object.entries(V)) {
       await p.evaluate((s, real) => { const c = document.querySelector('.rc'); c.style.transform = `translate(${c.dataset.x}px,${c.dataset.y}px)`; if (real) document.querySelector(s).click(); clearTimeout(window._rc); window._rc = setTimeout(() => { c.style.opacity = 0; }, 500); }, s, real);
     },
     show: (was) => p.evaluate(async (id, was) => { await window.Show.focus(id, { silent: true, quick: true }); document.body.classList.toggle('was', was); window.Show.draw(); }, id, was),
-    frame: (off) => p.evaluate((id, off) => { const r = window.Show.rect(id); const h = r.b - r.t; const y = off === 'center' ? r.t - innerHeight / 2 + h / 2 : off === 'title' ? document.querySelector(id === 'space-scheme' ? '.ft h2' : '.ft:nth-of-type(2) h2').getBoundingClientRect().top - 36 : off === 'lead' ? document.querySelector('.adv h2').getBoundingClientRect().top - 60 : id === 'space-terra' ? r.t - off : r.t - innerHeight * 0.42; scrollBy(0, y); window.Show.draw(); }, id, off),
+    frame: (off) => p.evaluate((id, off) => { const r = window.Show.rect(id); const h = r.b - r.t; const y = off === 'center' ? r.t - innerHeight / 2 + h / 2 : off === 'title' ? document.querySelector(id === 'space-scheme' ? '.ft h2' : '.ft:nth-of-type(2) h2').getBoundingClientRect().top - 36 : off === 'lead' ? document.querySelector('.adv h2').getBoundingClientRect().top - 60 : id === 'space-terra' || id === 'space-text' ? r.t - off : r.t - innerHeight * 0.42; scrollBy(0, y); window.Show.draw(); }, id, off),
     label: (s) => p.evaluate((s) => { let l = document.querySelector('.rl'); if (!l) { l = document.createElement('div'); l.className = 'rl'; document.body.append(l); } l.textContent = s; l.style.background = s === 'Было' ? '#d1584f' : '#3f9a5a'; l.animate([{ opacity: 0.6 }, { opacity: 1 }], 300); }, s),
     morph: () => p.evaluate(async () => { document.body.classList.add('rec-move'); await new Promise((r) => setTimeout(r, 60)); document.body.classList.remove('was'); const e = performance.now() + 950; await new Promise((r) => { (function f() { window.Show.draw(); if (performance.now() < e) requestAnimationFrame(f); else r(); })(); }); }),
   };

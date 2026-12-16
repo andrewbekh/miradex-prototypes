@@ -10,6 +10,9 @@
 /* Форма Terra */
 .was .form-calculator__row{row-gap:0}
 
+/* Карточка товара: межстрочный */
+.was{--lh-short:1.5}
+
 /* линейка отступов */
 .sh-gap{position:absolute;z-index:60;background:rgb(209 88 79/.24);pointer-events:none}
 .sh-gap b{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#d1584f;color:#fff;border-radius:4px;padding:4px 6px;font:500 13px/1 'CoFo Sans',Arial,sans-serif;white-space:nowrap}
