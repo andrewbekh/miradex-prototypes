@@ -31,4 +31,4 @@
 .calc__ex{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px;justify-items:start}.calc__ex legend{padding:0 0 10px;font-size:14px;font-weight:500;color:var(--ink)}
 .calc__frame{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;padding:4px;border-radius:var(--r-m);background:#eceff3}.calc__frame button{min-height:40px;padding:4px;border-radius:var(--r-s);color:var(--ink);font-size:14px}.calc__frame button[aria-pressed=true]{background:var(--blue);color:#fff}
 .calc__cover{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:14px;cursor:pointer}.calc__cover input{flex:none;width:20px;height:20px;accent-color:var(--blue)}
-.calc__ex a,.calc__all{font-size:14px;color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}.calc__ex .calc__kit{width:100%;padding:0}
+.calc__how{display:grid;gap:8px;padding:0 0 12px;font-size:14px;line-height:1.4}.calc__all{font-size:14px;line-height:1.4}.calc__ex a,.calc__all a{font-size:14px;color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}.calc__ex .calc__kit{width:100%;padding:0}

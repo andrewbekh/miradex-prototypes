@@ -10,8 +10,8 @@
     <fieldset class="calc__ex"><legend>Добавете конструкция за ограда</legend><div class="calc__frame">${[['none', 'Без колони'], ['grey', 'Сива'], ['brown', 'Кафява']].map(([k, t]) => `<button type="button" data-frame="${k}">${t}</button>`).join('')}</div>
     <label class="calc__cover"><input type="checkbox" data-cover-on><span>Закриващи профили, за да скриете нитовете</span></label><a href="https://miradex.bg/zakrivash-profil-ograda-ss-skriti-krepezhni-elementi" target="_blank" rel="noopener">Научете повече</a><dl class="calc__kit" data-ex></dl></fieldset>
     <details data-d="kit"><summary>Какво включва комплектът</summary><dl class="calc__kit"></dl></details>
-    <details data-d="cov"><summary>Сравни цената в други покрития</summary><div class="calc__cov"></div></details>
-    <a class="calc__all" href="https://miradex.bg/calculator/" target="_blank" rel="noopener">Сравнете всички модели в основния калкулатор</a></div>`;
+    <details data-d="cov"><summary>Сравни цената в други покрития</summary><ul class="calc__how"><li>Въведете параметрите на вашата ограда и сравнете цените в наличните покрития за този модел.</li><li>Можете да добавите избрания цвят в количката или да преминете към друг вид покритие, за да разгледате наличните цветове на този модел във всяко покритие.</li></ul><div class="calc__cov"></div></details>
+    <p class="calc__all">Ако желаете да сравните всички модели, използвайте <a href="https://miradex.bg/calculator/" target="_blank" rel="noopener">основния калкулатор</a></p></div>`;
   const rowsEl = S.$('.calc__rows', box), chips = S.$('.calc__sizes', box), add = S.$('.calc__add', box);
 
   function rows() {
