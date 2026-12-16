@@ -26,3 +26,9 @@
 .calc__cov button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:48px;align-items:center;padding:8px 12px;border-radius:var(--r-s);background:var(--bg);text-align:left;color:var(--ink);font-size:14px}
 .calc__cov button[aria-pressed=true]{background:var(--blue-soft);font-weight:500}
 @media (min-width:960px){.calc__sizes{margin:0;padding:0;flex-wrap:wrap}.calc__row{grid-template-columns:1fr 1fr 1fr}.calc__row .fld:nth-of-type(3){grid-column:auto}}
+
+/* конструкция и закрывающие профили */
+.calc__ex{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px;justify-items:start}.calc__ex legend{padding:0 0 10px;font-size:14px;font-weight:500;color:var(--ink)}
+.calc__frame{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;padding:4px;border-radius:var(--r-m);background:#eceff3}.calc__frame button{min-height:40px;padding:4px;border-radius:var(--r-s);color:var(--ink);font-size:14px}.calc__frame button[aria-pressed=true]{background:var(--blue);color:#fff}
+.calc__cover{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:14px;cursor:pointer}.calc__cover input{flex:none;width:20px;height:20px;accent-color:var(--blue)}
+.calc__ex a,.calc__all{font-size:14px;color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}.calc__ex .calc__kit{width:100%;padding:0}

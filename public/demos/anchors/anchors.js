@@ -3,7 +3,7 @@
   const S = window.Shop, slot = S.$('[data-slot=anchors]');
   if (!slot) return;
   document.body.classList.add('hdr-free'); // шапка уезжает, чтобы не собирать этажерку из трёх полос
-  const items = [['razmeri', 'Размери и цена'], ['opisanie', 'Описание'], ['montazh', 'Монтаж']];
+  const items = [['razmeri', 'Размери и цена'], ['opisanie', 'Описание'], ['dostavka', 'Доставка и гаранция'], ['montazh', 'Монтаж']];
   slot.innerHTML = `<nav class="anchors" aria-label="Раздели на страницата"><div class="anchors__row">${items.map(([id, t]) => `<a href="#${id}" aria-current="false">${t}</a>`).join('')}</div></nav>`;
   const nav = slot.firstChild, row = nav.firstChild, links = [...row.children], secs = items.map(([id]) => document.getElementById(id));
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
