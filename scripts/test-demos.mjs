@@ -17,6 +17,9 @@ for (const s of slugs) for (const w of [360, 390, 768, 1024, 1440]) {
   const p = await open(`/demos/${s}/index.html`, w, 844);
   const o = await p.evaluate((w) => document.documentElement.scrollWidth - w, w);
   ok(`${s} ${w}`, !p.errs.length && o <= 0, [...p.errs, o > 0 ? `overflow ${o}` : ''].join(' ').trim());
+  // горизонтальные ленты не должны сдвигаться по вертикали
+  const v = await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); return e.clientHeight && c.overflowX === 'auto' && ((e.scrollWidth > e.clientWidth && c.overflowY !== 'hidden') || (c.overflowY === 'hidden' && e.scrollHeight > e.clientHeight)); }).map((e) => e.className));
+  ok(`ленты ${s} ${w}`, !v.length, v.join(', '));
   if (w === 390 || w === 1440) await shot(p, `${s}-${w}`);
   await p.close();
 }
@@ -28,11 +31,14 @@ for (const s of slugs) for (const w of [360, 390, 768, 1024, 1440]) {
   await p.evaluate(() => document.querySelector('[data-more]').click()); ok('все 19 цветов', (await p.$$('.colors__tile')).length === 19, (await p.$$('.colors__tile')).length);
   await p.evaluate(() => document.querySelector('.calc__add').click()); ok('второй размер', (await p.$$('.calc__row')).length === 2);
   const t = await txt(p, '[data-total]'); await shot(p, 'x-card-top');
-  for (const [i, id] of [[4, 'montazh'], [2, 'opisanie'], [5, 'mostri'], [1, 'razmeri']]) {
+  for (const [i, id] of [[3, 'montazh'], [1, 'opisanie'], [4, 'mostri'], [0, 'razmeri']]) {
     await p.evaluate((i) => document.querySelectorAll('.anchors a')[i].click(), i); await wait(1400);
     const r = await p.evaluate((id) => { const e = document.getElementById(id), h = e.classList.contains('sec') ? e.querySelector('h2') : e, n = document.querySelector('.anchors').getBoundingClientRect(); return { gap: Math.round(h.getBoundingClientRect().top - n.bottom), cur: document.querySelector('.anchors [aria-current=true]').textContent, bar: document.querySelector('.cartbar').classList.contains('on') }; }, id);
     ok(`якорь ${id}`, r.gap >= 0 && r.gap < 100, JSON.stringify(r)); if (id === 'opisanie') { ok('цена в липкой корзине', (await txt(p, '.cartbar__p')).startsWith(t), t); await shot(p, 'x-card-sticky'); }
   }
+  await p.evaluate(() => document.querySelectorAll('.anchors a')[3].click()); await wait(1400); const on = await p.$eval('.up', (e) => getComputedStyle(e).visibility);
+  await p.evaluate(() => document.querySelector('.up').click()); await wait(1800); const z = await p.evaluate(() => [scrollY, document.querySelectorAll('.anchors a[aria-current=true]').length, getComputedStyle(document.querySelector('.up')).visibility]);
+  ok('стрелка наверх', on === 'visible' && z[0] === 0 && z[1] === 0 && z[2] === 'hidden', [on, ...z].join(' '));
   ok('без ошибок', !p.errs.length, p.errs.join()); await p.close();
 }
 { const p = await open('/demos/product-card/index.html'); await p.evaluate(() => { const t = document.querySelector('.gal__track'); t.scrollTo(t.clientWidth, 0); }); await wait(900); await shot(p, 'x-video');
@@ -54,7 +60,7 @@ for (const w of [900, 1024, 1200, 1440]) { const p = await open('/demos/menu/ind
   ok('превью загружаются', await p.evaluate(async () => (await Promise.all([...document.querySelectorAll('video')].flatMap((v) => [v.src, v.poster]).map((u) => fetch(u).then((r) => r.ok)))).every(Boolean)));
   await p.close();
   /* просмотр: каждое изменение доезжает, видно и подсвечено */
-  for (const [w, h] of [[1440, 900], [1280, 720], [390, 844]]) for (const [g, ids] of l) {
+  for (const [w, h] of [[1440, 900], [1280, 720], [900, 900], [390, 844]]) for (const [g, ids] of l) {
     const p = await open(`/tasks/${g}/`, w, h);
     for (const id of ids) {
       await p.evaluate((id) => { location.hash = id; }, id);
@@ -64,7 +70,7 @@ for (const w of [900, 1024, 1200, 1440]) { const p = await open('/demos/menu/ind
         const a = document.querySelector('.v__item[aria-current=true]'); return { id: a && a.dataset.id, top: Math.round(b.t), iw: W.innerWidth };
       }, { timeout: 9000 }, id).then((x) => x.jsonValue()).catch(() => null);
       ok(`просмотр ${w} ${g} ${id}`, r && r.id === id, JSON.stringify(r)); await wait(300); if (w !== 1280) await shot(p, `v-${w}-${g}-${id}`);
-      if (g === 'spacing') { const n = []; for (const k of ['was', 'now']) { await p.evaluate((k) => [...document.querySelectorAll(`[data-mode=${k}]`)].find((b) => b.offsetWidth).click(), k); await wait(150); n.push(await p.evaluate(() => [...document.querySelector('iframe').contentDocument.querySelectorAll('.sh-gap')].slice(0, 2).map((x) => x.textContent).join(' '))); } ok(`  было и стало ${id}`, id === 'space-scheme' || n[0] !== n[1], n.join(' / ')); }
+      if (g === 'spacing' && w > 700) { const n = []; for (const k of ['was', 'now']) { await p.evaluate((k) => [...document.querySelectorAll(`[data-mode=${k}]`)].find((b) => b.offsetWidth).click(), k); await wait(150); n.push(await p.evaluate(() => [...document.querySelector('iframe').contentDocument.querySelectorAll('.sh-gap')].slice(0, 2).map((x) => x.textContent).join(' '))); } ok(`  было и стало ${id}`, id === 'space-scheme' || n[0] !== n[1], n.join(' / ')); }
     }
     ok(`без ошибок ${w} ${g}`, !p.errs.length && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), p.errs.join()); await p.close();
   }

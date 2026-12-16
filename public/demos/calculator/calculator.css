@@ -1,7 +1,7 @@
 /* Калькулятор в карточке товара */
 .calc{display:grid;gap:16px}
 .calc__title{font-size:18px}
-.calc__sizes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.calc__sizes{display:flex;gap:8px;overflow:auto hidden;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
 .calc__sizes::-webkit-scrollbar{display:none}
 .calc__size{flex:none;min-height:40px;padding:0 12px;border-radius:var(--r-s);background:#eceff3;color:var(--ink);font-size:14px}
 .calc__size[aria-pressed=true]{background:var(--blue);color:#fff}

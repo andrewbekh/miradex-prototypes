@@ -1,6 +1,6 @@
 /* Мобильный каталог */
 .cat__h{font-size:22px;padding-bottom:12px}
-.cat__models{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:0 16px 12px}
+.cat__models{display:flex;gap:8px;overflow:auto hidden;scrollbar-width:none;margin-inline:-16px;padding:0 16px 12px}
 .cat__models::-webkit-scrollbar,.cat__quick::-webkit-scrollbar{display:none}
 .cat__models button{flex:none;min-height:44px;padding:0 16px;border-radius:var(--r-s);background:#fff;color:var(--ink);font-weight:500}
 .cat__models button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -8,7 +8,7 @@
 .cat__tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 0}
 .cat__tools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:var(--r-s);background:#fff;color:var(--ink);font-weight:500;font-size:15px}
 .cat__tools i{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--blue);color:#fff;font-size:13px}
-.cat__quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
+.cat__quick{display:flex;gap:8px;overflow:auto hidden;scrollbar-width:none;padding:8px 16px}
 .pill{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:#eceff3;color:var(--ink);font-size:14px}
 .pill[aria-pressed=true]{background:var(--blue);color:#fff}
 .cat__n{padding:16px 0 12px;font-size:14px;display:flex;justify-content:space-between;gap:16px;min-height:52px}

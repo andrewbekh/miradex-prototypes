@@ -1,6 +1,6 @@
 ---
 // Просмотр задачи: полный прототип, рядом описание выбранного изменения, справа список изменений.
-// На телефоне прототип занимает весь экран, снизу панель с тем же списком.
+// На телефоне виден только прототип: список изменений живёт рядом с ним, а не поверх сайта.
 import '../../styles/base.css';
 import { groups, moved, REPO } from '../../data/tasks';
 export const getStaticPaths = () => [
@@ -34,24 +34,20 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
         </div>
       </div>
       <aside class="v__list" id="list">
-        <div class="v__head"><h1>{g.title}</h1><button class="v__x" type="button" data-sheet="off" aria-label="Закрыть">&times;</button></div>
-        <a class="v__back m" href="/tasks/">Все задачи</a>
-        <div class="v__about m" id="about-m" />
+        <h1>{g.title}</h1>
         <h2>Что изменилось</h2>
         <ul role="list">{g.changes.map((c) => (
           <li><a class="v__item" href={`#${c.id}`} data-id={c.id}><span class="v__pic"><video src={`/previews/${c.id}.mp4`} poster={`/previews/${c.id}.jpg`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span><span><b>{c.title}</b><span>{c.text}</span></span></a></li>
         ))}</ul>
         <div class="v__code"><h2>Разработчику</h2><a id="code" href={REPO}>Код на GitHub</a><a id="zip" href="/demos/" download>Скачать страницу архивом</a></div>
       </aside>
-      <div class="v__bar"><button type="button" data-sheet="on" aria-controls="list"><small>Что изменилось</small><b id="bar-t">{g.title}</b></button><div id="bar-m" /></div>
-      <div class="v__shade" data-sheet="off"></div>
     </main>
     <script type="application/json" id="data" set:html={JSON.stringify({ repo: REPO, title: g.title, text: g.text, items: data })} />
     <script is:inline>
       (function () {
         var D = JSON.parse(document.getElementById('data').textContent), L = D.items, base = document.getElementById('full').href;
         var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-        var root = $('.v'), frame = $('iframe'), box = $('.v__frame'), dev = $('.v__dev'), stage = $('.v__stage'), small = matchMedia('(max-width: 1099px)');
+        var root = $('.v'), frame = $('iframe'), box = $('.v__frame'), dev = $('.v__dev'), stage = $('.v__stage'), small = matchMedia('(max-width: 759px)'), mid = matchMedia('(max-width: 1099px)');
         var S = { phone: [390, 780], tablet: [1024, 768], desktop: [1440, 900] };
         var view = 'phone', cur = null, mode = '', ruler = true, page = '', ready = false;
 
@@ -61,7 +57,8 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
             if (W && z < 1) { box.style.width = W + 'px'; box.style.height = stage.clientHeight / z + 'px'; box.style.transform = 'scale(' + z + ')'; }
             return;
           }
-          var s = S[view], about = view === 'phone' ? 340 : 0, w = stage.clientWidth - about, h = stage.clientHeight - (view === 'phone' ? 0 : $('#about').offsetHeight + 20);
+          var stack = view !== 'phone' || mid.matches; root.classList.toggle('stack', stack); // описание над устройством или сбоку
+          var s = S[view], w = stage.clientWidth - (stack ? 0 : 340), h = stage.clientHeight - (stack ? $('#about').offsetHeight + 20 : 0);
           var k = Math.min(1, w / (s[0] + 24), h / (s[1] + 24));
           box.style.width = s[0] + 24 + 'px'; box.style.height = s[1] + 24 + 'px'; box.style.transform = 'scale(' + k + ')';
           dev.style.width = (s[0] + 24) * k + 'px'; dev.style.height = (s[1] + 24) * k + 'px';
@@ -81,7 +78,7 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
           var w = frame.contentWindow; if (!ready || !w.Show) return;
           if (!cur) { w.Show.leave(); w.scrollTo(0, 0); return; }
           if (here().indexOf('/demos/' + cur.page + '/') < 0) return; // человек ушёл по ссылке внутри прототипа
-          w.Show.ruler(ruler); w.Show.focus(cur.id, o).then(function () {}); if (mode && cur.modes && mode !== first()) w.Show.mode(cur.id, mode);
+          w.Show.ruler(ruler && !small.matches); w.Show.focus(cur.id, o).then(function () {}); if (mode && cur.modes && mode !== first()) w.Show.mode(cur.id, mode);
         }
         var first = function () { var m = cur.modes; return m ? (m[0][0] === 'was' ? 'now' : m[0][0]) : ''; };
         function modes() {
@@ -89,8 +86,7 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
         }
         function text() {
           var t = '<h2>' + (cur ? cur.title : D.title) + '</h2><p>' + (cur ? cur.about : D.text) + '</p>', r = cur && cur.ruler ? '<button class="v__rule" type="button" data-ruler aria-pressed="' + ruler + '">' + (ruler ? 'Скрыть отступы' : 'Показать отступы') + '</button>' : '';
-          $('#about').innerHTML = '<div>' + t + '</div>' + (modes() || r ? '<div>' + modes() + r + '</div>' : ''); $('#about-m').innerHTML = t + r;
-          $('#bar-t').textContent = cur ? cur.title : D.title; $('#bar-m').innerHTML = modes();
+          $('#about').innerHTML = '<div>' + t + '</div>' + (modes() || r ? '<div>' + modes() + r + '</div>' : '');
           $$('.v__item').forEach(function (a) { var on = !!cur && a.dataset.id === cur.id, v = a.querySelector('video'); a.setAttribute('aria-current', on); if (on) { v.play().catch(function () {}); } else v.pause(); });
           var p = cur || L[0]; $('#full').href = base + p.page + '/index.html'; $('#zip').href = base + p.page + '.zip'; $('#code').href = D.repo + '/tree/main/public/demos/' + p.code;
         }
@@ -102,17 +98,14 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
           if (p !== page || (ready && here().indexOf('/demos/' + p + '/') < 0)) load(p); else setTimeout(play, 60);
           var a = cur && $('.v__item[data-id="' + cur.id + '"]'), li = $('.v__list'); if (a && !small.matches) { var y = a.offsetTop; if (y < li.scrollTop + 60 || y + a.offsetHeight > li.scrollTop + li.clientHeight) li.scrollTo({ top: y - li.clientHeight / 2, behavior: 'smooth' }); }
         }
-        function sheet(on) { root.classList.toggle('open', on); if (on) $('.v__x').focus(); }
         document.addEventListener('click', function (e) {
-          var t = e.target.closest('[data-device],[data-mode],[data-ruler],[data-sheet],.v__item'); if (!t) return; var d = t.dataset;
+          var t = e.target.closest('[data-device],[data-mode],[data-ruler],.v__item'); if (!t) return; var d = t.dataset;
           if (d.device) { device(d.device); setTimeout(play, 250); }
           else if (d.mode) { mode = d.mode; text(); size(); if (frame.contentWindow.Show) frame.contentWindow.Show.mode(cur.id, mode); }
-          else if ('ruler' in d) { ruler = !ruler; text(); if (frame.contentWindow.Show) frame.contentWindow.Show.ruler(ruler); }
-          else if (d.sheet) sheet(d.sheet === 'on');
-          else { sheet(false); if (t.hash === location.hash) { e.preventDefault(); open(); } }
+          else if ('ruler' in d) { ruler = !ruler; text(); if (frame.contentWindow.Show) frame.contentWindow.Show.ruler(ruler && !small.matches); }
+          else if (t.hash === location.hash) { e.preventDefault(); open(); }
         });
         $$('.v__item').forEach(function (a) { var v = a.querySelector('video'); a.addEventListener('mouseenter', function () { v.play().catch(function () {}); }); a.addEventListener('mouseleave', function () { if (a.getAttribute('aria-current') !== 'true') v.pause(); }); });
-        addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
         addEventListener('hashchange', open); addEventListener('resize', size); document.fonts.ready.then(size); open();
       })();
     </script>
@@ -139,10 +132,10 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
   .v__dev { flex: none; position: relative; }
   .v__frame { padding: 12px; background: #222a34; transform-origin: 0 0; border-radius: 20px; } .v__frame iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; background: #fff; display: block; }
   .v[data-view='phone'] .v__frame { border-radius: 44px; } .v[data-view='phone'] iframe { border-radius: 32px; }
-  .v:not([data-view='phone']) .v__stage { flex-direction: column; gap: 20px; align-items: center; justify-content: flex-start; }
-  .v:not([data-view='phone']) #about { width: 100%; max-width: 1100px; padding: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; } .v:not([data-view='phone']) #about p { margin-top: 6px; max-width: 76ch; } .v:not([data-view='phone']) #about h2 { font-size: 24px; } .v:not([data-view='phone']) #about > div + div { flex: none; text-align: center; }
+  .v.stack .v__stage { flex-direction: column; gap: 20px; align-items: center; justify-content: flex-start; }
+  .v.stack #about { width: 100%; max-width: 1100px; padding: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; } .v.stack #about p { margin-top: 6px; max-width: 76ch; } .v.stack #about h2 { font-size: 24px; } .v.stack #about > div + div { flex: none; text-align: center; }
   .v__list { position: relative; overflow: auto; background: #fff; padding: 28px 16px 32px; scrollbar-width: thin; }
-  .v__head { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; } .v__head h1 { font-size: 24px; }
+  .v__list h1 { font-size: 24px; padding: 0 8px; }
   .v__list h2 { font-size: 15px; font-weight: 400; color: var(--text-muted); margin: 20px 8px 8px; }
   .v__list ul { display: grid; gap: 4px; }
   .v__item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; border-radius: 12px; color: var(--text); text-decoration: none; transition: background .2s; }
@@ -150,19 +143,15 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
   .v__pic { display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #e9ecf2; } .v__pic video { width: 100%; height: 100%; object-fit: cover; }
   .v__item b { display: block; font-weight: 500; font-size: 16px; line-height: 1.25; } .v__item b + span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--text-muted); }
   .v__code { display: grid; margin-top: 24px; padding: 0 8px; } .v__code h2 { margin-inline: 0; } .v__code a { font-size: 15px; padding: 6px 0; }
-  .v__bar, .v__x, .v__shade, .v .m { display: none; }
   @media (max-width: 1099px) {
-    .v { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-    .v__top, #about { display: none !important; } .v .m { display: block; }
-    .v__main { flex: 1; } .v .v__stage { margin: 0; display: block; overflow: hidden; } .v .v__dev { height: 100%; } .v .v__frame { height: 100%; padding: 0; border-radius: 0; transform: none; } .v .v__frame iframe { border-radius: 0; }
-    .v__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 16px; background: #222a34; color: #fff; }
-    .v__bar > button { flex: 1; min-width: 0; min-height: 48px; border: 0; padding: 0; background: none; color: #fff; text-align: left; } .v__bar small { display: block; font-size: 13px; line-height: 1.3; color: #b9c1ce; } .v__bar b { display: block; font-weight: 500; font-size: 16px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .v__bar > button { position: relative; padding-right: 28px; } .v__bar > button::after { content: ''; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; border: solid #fff; border-width: 2px 0 0 2px; transform: translateY(-20%) rotate(45deg); }
-    .v__bar .v__modes { background: #38424f; border-radius: 8px; } .v__bar .v__modes button { min-height: 40px; padding: 0 14px; font-size: 15px; color: #fff; border-radius: 6px; }
-    .v__list { position: fixed; z-index: 3; inset: auto 0 0; max-height: 88dvh; padding-top: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; transform: translateY(102%); visibility: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s .3s; overscroll-behavior: contain; }
-    .open .v__list { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-    .v__x { display: block; width: 44px; height: 44px; margin-right: -8px; border: 0; background: none; font-size: 30px; line-height: 1; color: var(--text-muted); }
-    .v__shade { display: block; position: fixed; z-index: 2; inset: 0; background: rgb(20 26 36 / .5); opacity: 0; pointer-events: none; transition: opacity .3s; } .open .v__shade { opacity: 1; pointer-events: auto; }
-    .v__list .v__back { padding: 4px 8px; } .v__about.m { width: auto; padding: 12px 8px 0; } .v__list .v__about h2 { font-size: 20px; color: var(--text); font-weight: 500; margin: 0; } .v__about.m p { margin-top: 6px; }
+    .v { grid-template-columns: minmax(0, 1fr) 300px; }
+    .v__top { grid-template-columns: 1fr auto; gap: 0 16px; padding: 12px 20px; } .v__tabs { grid-column: 1 / -1; order: 3; justify-self: center; }
+    .v__stage { margin: 4px 20px 20px; }
+    .v.stack #about { display: grid; gap: 12px; } .v.stack #about > div + div { justify-self: start; text-align: left; }
+  }
+  @media (max-width: 759px) {
+    .v { display: block; overflow: hidden; } .v__top, .v__list, .v #about { display: none !important; }
+    .v__main { height: 100%; } .v .v__stage { margin: 0; display: block; overflow: hidden; } .v .v__dev { height: 100%; }
+    .v .v__frame { height: 100%; padding: 0; border-radius: 0; } .v .v__frame iframe { border-radius: 0; }
   }
 </style>
