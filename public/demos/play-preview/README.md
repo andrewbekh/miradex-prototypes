@@ -2,7 +2,7 @@
 
 Видео открывается поверх каталога, остальная карточка ведёт в товар.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/play-preview/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/catalog/#play
 
 ## Что взять
 
@@ -19,4 +19,4 @@
 
 * Иконка стоит на четырёх карточках для примера, видео везде одно.
 
-Открыть локально: `index.html` двойным кликом, папка `_page` должна лежать рядом.
+Открыть локально: `../catalog/index.html`, там эта часть стоит на полной странице.

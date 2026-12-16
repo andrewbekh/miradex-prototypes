@@ -2,7 +2,7 @@
 
 Второй слайд галереи и блок в разделе "Монтаж".
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/video/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/product/#video
 
 ## Что взять
 
@@ -21,4 +21,4 @@
 
 * Обложки лежат в _page/img, файлы yt-*.jpg.
 
-Открыть локально: `index.html` двойным кликом, папка `_page` должна лежать рядом.
+Открыть локально: `../product-card/index.html`, там эта часть стоит на полной странице.

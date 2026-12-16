@@ -34,7 +34,7 @@
     <div class="mega" hidden><div class="wrap mega__in"><div class="mega__l" role="tablist" aria-orientation="vertical">${cat.map(([t, l]) => `<b>${t}</b>` + l.map((x) => `<button type="button" role="tab" data-c="${flat.indexOf(x)}"><img src="${S.root}menu/${x[2]}.svg" width="24" height="24" alt="">${x[0]}</button>`).join('')).join('')}</div><div class="mega__r" role="tabpanel"></div></div></div></header>
     <div class="dr" role="dialog" aria-modal="true" aria-label="Меню"><div class="dr__h"><img src="${S.root}logo.svg" alt="MIRADEX" width="120"><button class="dr__x" type="button" aria-label="Затвори">&times;</button></div>
       <div class="dr__v"><div class="dr__rail" role="tablist" aria-orientation="vertical" aria-label="Раздели">${flat.map((x, i) => `<button type="button" role="tab" data-c="${i}">${pic(x[2])}<span>${x[1]}</span></button>`).join('')}<button type="button" role="tab" data-c="info"><i>i</i><span>Инфо</span></button></div><div class="dr__pane" role="tabpanel"></div></div>
-      <div class="dr__f"><a class="btn btn--soft" href="tel:+359899000915">Обади се</a><a class="btn" href="../catalog-mobile/index.html">Всички огради</a></div></div>
+      <div class="dr__f"><a class="btn btn--soft" href="tel:+359899000915">Обади се</a><a class="btn" href="../catalog/index.html">Всички огради</a></div></div>
     <main class="wrap" style="padding-top:32px"><h1 class="pd__title" style="margin-bottom:16px">Ограда Sigma</h1><div class="grid">${S.products.slice(0, 12).map((p) => S.card(p)).join('')}</div></main>` + S.footer();
 
   /* строка: что не влезло, уходит в "Още" */
@@ -52,7 +52,7 @@
   }
   const mega = S.$('.mega'), mc = S.$('.mn__cat');
   function closeAll(keep) { S.$$('.mn .chev').forEach((b) => { if (b === keep) return; b.setAttribute('aria-expanded', 'false'); if (b !== mc) b.nextElementSibling.hidden = true; }); if (keep !== mc) mega.hidden = true; }
-  const all = (x) => `<a class="btn" href="../catalog-mobile/index.html">Виж всички</a>`;
+  const all = (x) => `<a class="btn" href="../catalog/index.html">Виж всички</a>`;
   function show(i) { S.$$('.mega__l button').forEach((b) => { const on = +b.dataset.c === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); const x = flat[i]; S.$('.mega__r').innerHTML = `<div class="mega__h"><h3>${x[0]}</h3>${all(x)}</div><div class="tls">${(x[3].length ? x[3] : [[x[0], x[2]]]).map(tile).join('')}</div>`; S.$('.mega__r').scrollTop = 0; }
   show(0);
   const list = S.$('.mega__l');

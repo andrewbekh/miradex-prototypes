@@ -1,13 +1,12 @@
 # Страница "Компания": стандарты отступов
 
-Переносится company.css до строки "Было". Значения живут в переменных.
+Переносится company.css целиком. Значения живут в переменных.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/company/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/spacing/#space-company
 
 ## Что взять
 
 * `company.css`
-* `company.js`
 
 ## Как работает
 

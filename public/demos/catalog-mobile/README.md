@@ -2,7 +2,7 @@
 
 Одна карточка на цвет, покрытия внутри карточки, быстрые фильтры, шторка.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/catalog-mobile/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/catalog/#cards
 
 ## Что взять
 
@@ -19,4 +19,4 @@
 
 * Наполнена только модель Sigma. Фильтрация идёт в браузере, на сайте её делает OpenCart.
 
-Открыть локально: `index.html` двойным кликом, папка `_page` должна лежать рядом.
+Открыть локально: `../catalog/index.html`, там эта часть стоит на полной странице.

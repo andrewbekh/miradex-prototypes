@@ -1,5 +1,5 @@
 ---
-// Список задач с живыми прототипами. Рабочая страница, с сайта на неё ссылок нет.
+// Список задач: у каждой полный прототип и превью изменений. Рабочая страница, с сайта на неё ссылок нет.
 import '../../styles/base.css';
 import logo from '../../assets/logo.svg?raw';
 import { groups } from '../../data/tasks';
@@ -15,31 +15,46 @@ import { groups } from '../../data/tasks';
     <main class="t">
       <span class="t__logo" set:html={logo} />
       <h1>Задачи miradex.bg</h1>
-      <p class="t__lead">Каждая задача это работающий прототип. На телефоне откроется сразу на весь экран.</p>
       {groups.map((g) => (
-        <section>
-          <h2>{g.title}</h2>
-          <ul role="list">{g.tasks.map((t) => (
-            <li><a href={`/tasks/${t.slug}/`}><span class="t__b"><b>{t.title}</b><span>{t.text}</span></span><span class:list={['t__s', { ok: t.status === 'Утверждено' }]}>{t.status}</span></a></li>
+        <section id={g.slug}>
+          <div class="t__h"><div><h2>{g.title}</h2><p>{g.text}</p></div><span class:list={['t__s', { ok: g.status === 'Утверждено' }]}>{g.status}</span></div>
+          <a class="t__all" href={`/tasks/${g.slug}/`}>{g.open}</a>
+          <ul role="list">{g.changes.map((c) => (
+            <li><a href={`/tasks/${g.slug}/#${c.id}`}>
+              <span class="t__pic"><video src={`/previews/${c.id}.mp4`} poster={`/previews/${c.id}.jpg`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+              <b>{c.title}</b><span>{c.text}</span>{c.status && c.status !== g.status && <span class:list={['t__s', { ok: c.status === 'Утверждено' }]}>{c.status}</span>}
+            </a></li>
           ))}</ul>
         </section>
       ))}
     </main>
+    <script is:inline>
+      /* превью играют, только пока их видно */
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var io = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { rootMargin: '120px' });
+        document.querySelectorAll('video').forEach(function (v) { io.observe(v); });
+      })();
+    </script>
   </body>
 </html>
 <style>
   body { background: var(--bg-grey); }
-  .t { max-width: 880px; margin: auto; padding: clamp(32px, 6vw, 80px) 20px 96px; }
+  .t { max-width: 1080px; margin: auto; padding: clamp(32px, 6vw, 80px) 20px 96px; }
   .t__logo { display: block; width: 140px; color: var(--c-ink); margin-bottom: 40px; }
   .t__logo :global(svg) { width: 100%; height: auto; display: block; }
-  h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 500; line-height: 1.2; text-transform: none; }
-  .t__lead { margin-top: 12px; color: var(--text-muted); max-width: 56ch; }
-  section { margin-top: 48px; }
-  h2 { font-size: 20px; font-weight: 500; text-transform: none; margin-bottom: 12px; }
-  ul { display: grid; gap: 8px; }
-  a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 20px; border-radius: 12px; background: #fff; color: var(--text); text-decoration: none; transition: background .2s; }
-  a:hover { background: #eef2ff; }
-  .t__b { display: grid; gap: 2px; } .t__b b { font-weight: 500; font-size: 18px; } .t__b span { color: var(--text-muted); font-size: 15px; line-height: 1.4; }
-  .t__s { flex: none; padding: 4px 10px; border-radius: 4px; background: #eef2ff; color: var(--c-blue-deep); font-size: 13px; } .t__s.ok { background: var(--c-mint); color: var(--c-ink); }
-  @media (max-width: 600px) { a { flex-direction: column; align-items: flex-start; gap: 10px; } }
+  h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; }
+  section { margin-top: clamp(56px, 8vw, 96px); } h1 + section { margin-top: clamp(40px, 5vw, 56px); }
+  .t__h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; }
+  .t__h p { margin-top: 8px; color: var(--text-muted); max-width: 60ch; }
+  .t__all { display: flex; align-items: center; justify-content: center; min-height: 64px; margin: 20px 0; padding: 12px 20px; border-radius: 12px; background: var(--c-blue); color: #fff; font-size: 18px; font-weight: 500; text-decoration: none; transition: background .2s; }
+  .t__all:hover { background: var(--c-blue-hover); color: #fff; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+  li a { display: block; color: var(--text); text-decoration: none; }
+  .t__pic { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #e9ecf2; margin-bottom: 14px; }
+  .t__pic video { width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2, .7, .2, 1); } li a:hover video { transform: scale(1.03); }
+  b { display: block; font-weight: 500; font-size: 18px; line-height: 1.25; } li a > b + span { display: block; margin-top: 4px; color: var(--text-muted); font-size: 15px; line-height: 1.4; }
+  .t__s { display: inline-block; flex: none; padding: 4px 10px; border-radius: 4px; background: #e4ebff; color: var(--c-blue-deep); font-size: 13px; } .t__s.ok { background: var(--c-mint); color: var(--c-ink); } li .t__s { margin-top: 8px; }
+  @media (max-width: 700px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .t__pic { border-radius: 12px; margin-bottom: 10px; } b { font-size: 16px; } li a > b + span { font-size: 14px; } .t__h { flex-direction: column; gap: 10px; } }
 </style>

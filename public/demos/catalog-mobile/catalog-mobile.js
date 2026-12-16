@@ -39,6 +39,7 @@
     S.$('.cat__n').innerHTML = `<span>${g.length} ${word}</span>${c ? '<button type="button" data-reset>Изчисти филтрите</button>' : ''}`;
     grid.innerHTML = g.slice(0, st.n).map(card).join('') || '<div class="cat__empty">Няма продукти с тези филтри<button class="btn" type="button" data-reset>Изчисти филтрите</button></div>';
     const left = g.length - st.n, more = S.$('.cat__more'); more.hidden = left <= 0; more.textContent = `Покажи още ${Math.min(left, STEP)}`;
+    S.emit('cards', grid); // сюда подключаются иконка play и блок акции
     if (mode) panel();
   }
   function panel() {

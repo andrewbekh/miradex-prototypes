@@ -1,71 +1,168 @@
 ---
-// Показ одной задачи: на компьютере рамка устройства и пояснения, на телефоне сразу сам прототип.
+// Просмотр задачи: полный прототип, рядом описание выбранного изменения, справа список изменений.
+// На телефоне прототип занимает весь экран, снизу панель с тем же списком.
 import '../../styles/base.css';
-import { tasks, REPO } from '../../data/tasks';
-export const getStaticPaths = () => tasks.map((t) => ({ params: { slug: t.slug }, props: { t } }));
-const { t } = Astro.props;
-const src = `/demos/${t.slug}/index.html`;
-const views = [['phone', 'Телефон'], ['tablet', 'Планшет, 1024'], ['desktop', 'Компьютер, 1440']];
-const start = t.view ?? 'phone';
+import { groups, moved, REPO } from '../../data/tasks';
+export const getStaticPaths = () => [
+  ...groups.map((g) => ({ params: { slug: g.slug }, props: { g, to: '' } })),
+  ...Object.entries(moved).map(([slug, to]) => ({ params: { slug }, props: { g: null, to } })),
+];
+const { g, to } = Astro.props;
+const devices = [['phone', 'Телефон'], ['tablet', 'Планшет'], ['desktop', 'Компьютер']];
+const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ruler, code }) => ({ id, wide, title, about, page, view, modes, ruler, code }));
 ---
-<!doctype html>
+{!g ? (
+  <html lang="ru"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta http-equiv="refresh" content={`0;url=../${to}`} /><title>MIRADEX</title></head><body><a href={`../${to}`}>Открыть прототип</a></body></html>
+) : (
 <html lang="ru">
   <head>
-    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" /><title>{t.title}, MIRADEX</title>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" /><title>{g.title}, MIRADEX</title>
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main class="v" data-start={start}>
-      <div class="v__side">
-        <a class="v__back" href="/tasks/">Все задачи</a>
-        <h1>{t.title}</h1>
-        <p>{t.why}</p>
-        <h2>Что нажать</h2>
-        <ol>{t.tryIt.map((x) => <li>{x}</li>)}</ol>
-        <a class="v__btn" id="full" href={src}>Открыть на весь экран</a>
-        <h2>Разработчику</h2>
-        <ul role="list" class="v__dev"><li><a href={`${REPO}/tree/main/public/demos/${t.slug}`}>Код и описание на GitHub</a></li><li><a href={`/demos/${t.slug}.zip`} download>Скачать архив</a></li></ul>
+    <main class="v" data-view="phone">
+      <div class="v__main">
+        <header class="v__top">
+          <a class="v__back" href="/tasks/">Все задачи</a>
+          <div class="v__tabs" role="group" aria-label="Устройство">{devices.map(([k, n]) => <button type="button" data-device={k}>{n}</button>)}</div>
+          <a class="v__full" id="full" href="/demos/">На весь экран</a>
+        </header>
+        <div class="v__stage">
+          <div class="v__about" id="about" aria-live="polite" />
+          <div class="v__dev"><div class="v__frame"><iframe title={g.title}></iframe></div></div>
+        </div>
       </div>
-      <script is:inline>if (matchMedia('(max-width: 767px)').matches) location.replace(document.getElementById('full').href);</script>
-      <div class="v__stage">
-        <div class="v__tabs" role="group" aria-label="Устройство">{views.map(([k, n]) => <button type="button" data-view={k} aria-pressed={k === start}>{n}</button>)}</div>
-        <div class="v__fit"><div class="v__dev2"><iframe src={src} title={t.title}></iframe></div></div>
-      </div>
+      <aside class="v__list" id="list">
+        <div class="v__head"><h1>{g.title}</h1><button class="v__x" type="button" data-sheet="off" aria-label="Закрыть">&times;</button></div>
+        <a class="v__back m" href="/tasks/">Все задачи</a>
+        <div class="v__about m" id="about-m" />
+        <h2>Что изменилось</h2>
+        <ul role="list">{g.changes.map((c) => (
+          <li><a class="v__item" href={`#${c.id}`} data-id={c.id}><span class="v__pic"><video src={`/previews/${c.id}.mp4`} poster={`/previews/${c.id}.jpg`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span><span><b>{c.title}</b><span>{c.text}</span></span></a></li>
+        ))}</ul>
+        <div class="v__code"><h2>Разработчику</h2><a id="code" href={REPO}>Код на GitHub</a><a id="zip" href="/demos/" download>Скачать страницу архивом</a></div>
+      </aside>
+      <div class="v__bar"><button type="button" data-sheet="on" aria-controls="list"><small>Что изменилось</small><b id="bar-t">{g.title}</b></button><div id="bar-m" /></div>
+      <div class="v__shade" data-sheet="off"></div>
     </main>
+    <script type="application/json" id="data" set:html={JSON.stringify({ repo: REPO, title: g.title, text: g.text, items: data })} />
     <script is:inline>
       (function () {
-        var S = { phone: [390, 800], tablet: [1024, 768], desktop: [1440, 900] };
-        var fit = document.querySelector('.v__fit'), d = document.querySelector('.v__dev2'), cur = document.querySelector('.v').dataset.start;
-        function draw() {
-          var s = S[cur], k = Math.min(1, (fit.clientWidth - 24) / (s[0] + 24), (fit.clientHeight - 8) / (s[1] + 24));
-          d.style.width = s[0] + 24 + 'px'; d.style.height = s[1] + 24 + 'px'; d.style.transform = 'translate(-50%,0) scale(' + k + ')';
-          d.style.borderRadius = cur === 'phone' ? '44px' : '20px'; d.firstElementChild.style.borderRadius = cur === 'phone' ? '32px' : '8px';
-          document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === cur); });
+        var D = JSON.parse(document.getElementById('data').textContent), L = D.items, base = document.getElementById('full').href;
+        var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+        var root = $('.v'), frame = $('iframe'), box = $('.v__frame'), dev = $('.v__dev'), stage = $('.v__stage'), small = matchMedia('(max-width: 1099px)');
+        var S = { phone: [390, 780], tablet: [1024, 768], desktop: [1440, 900] };
+        var view = 'phone', cur = null, mode = '', ruler = true, page = '', ready = false;
+
+        function size() {
+          if (small.matches) { // на телефоне прототип на весь экран, а меню компьютера уменьшено под ширину
+            box.style.cssText = dev.style.cssText = ''; var W = cur && cur.wide ? S[cur.view][0] : 0, z = stage.clientWidth / W;
+            if (W && z < 1) { box.style.width = W + 'px'; box.style.height = stage.clientHeight / z + 'px'; box.style.transform = 'scale(' + z + ')'; }
+            return;
+          }
+          var s = S[view], about = view === 'phone' ? 340 : 0, w = stage.clientWidth - about, h = stage.clientHeight - (view === 'phone' ? 0 : $('#about').offsetHeight + 20);
+          var k = Math.min(1, w / (s[0] + 24), h / (s[1] + 24));
+          box.style.width = s[0] + 24 + 'px'; box.style.height = s[1] + 24 + 'px'; box.style.transform = 'scale(' + k + ')';
+          dev.style.width = (s[0] + 24) * k + 'px'; dev.style.height = (s[1] + 24) * k + 'px';
         }
-        document.querySelector('.v__tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.dataset.view; draw(); } });
-        addEventListener('resize', draw); draw();
+        function device(v) { view = v; root.dataset.view = v; $$('[data-device]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.device === v); }); size(); }
+
+        /* показ подключается снаружи: в коде прототипа его нет */
+        function attach() {
+          var d = frame.contentDocument; if (!d || !d.body || !frame.contentWindow.Shop) return; // открыли сайт по ссылке
+          var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = base + '_show/show.css'; d.head.append(l);
+          var s = d.createElement('script'); s.src = base + '_show/show.js'; s.onload = function () { ready = true; play(); }; d.body.append(s);
+        }
+        frame.addEventListener('load', attach);
+        var here = function () { try { return frame.contentWindow.location.pathname; } catch (e) { return ''; } };
+        function load(p) { page = p; ready = false; frame.src = base + p + '/index.html'; }
+        function play(o) {
+          var w = frame.contentWindow; if (!ready || !w.Show) return;
+          if (!cur) { w.Show.leave(); w.scrollTo(0, 0); return; }
+          if (here().indexOf('/demos/' + cur.page + '/') < 0) return; // человек ушёл по ссылке внутри прототипа
+          w.Show.ruler(ruler); w.Show.focus(cur.id, o).then(function () {}); if (mode && cur.modes && mode !== first()) w.Show.mode(cur.id, mode);
+        }
+        var first = function () { var m = cur.modes; return m ? (m[0][0] === 'was' ? 'now' : m[0][0]) : ''; };
+        function modes() {
+          return cur && cur.modes ? '<div class="v__modes" role="group" aria-label="Вид">' + cur.modes.map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (m[0] === mode) + '">' + m[1] + '</button>'; }).join('') + '</div>' : '';
+        }
+        function text() {
+          var t = '<h2>' + (cur ? cur.title : D.title) + '</h2><p>' + (cur ? cur.about : D.text) + '</p>', r = cur && cur.ruler ? '<button class="v__rule" type="button" data-ruler aria-pressed="' + ruler + '">' + (ruler ? 'Скрыть отступы' : 'Показать отступы') + '</button>' : '';
+          $('#about').innerHTML = '<div>' + t + '</div>' + (modes() || r ? '<div>' + modes() + r + '</div>' : ''); $('#about-m').innerHTML = t + r;
+          $('#bar-t').textContent = cur ? cur.title : D.title; $('#bar-m').innerHTML = modes();
+          $$('.v__item').forEach(function (a) { var on = !!cur && a.dataset.id === cur.id, v = a.querySelector('video'); a.setAttribute('aria-current', on); if (on) { v.play().catch(function () {}); } else v.pause(); });
+          var p = cur || L[0]; $('#full').href = base + p.page + '/index.html'; $('#zip').href = base + p.page + '.zip'; $('#code').href = D.repo + '/tree/main/public/demos/' + p.code;
+        }
+        function open() {
+          var id = location.hash.slice(1), next = L.filter(function (x) { return x.id === id; })[0] || null;
+          cur = next; mode = cur ? first() : ''; text();
+          var v = (cur && cur.view) || (next ? view : L[0].view || 'phone'); if (v !== view || !page) device(v); else size();
+          var p = cur ? cur.page : page || L[0].page;
+          if (p !== page || (ready && here().indexOf('/demos/' + p + '/') < 0)) load(p); else setTimeout(play, 60);
+          var a = cur && $('.v__item[data-id="' + cur.id + '"]'), li = $('.v__list'); if (a && !small.matches) { var y = a.offsetTop; if (y < li.scrollTop + 60 || y + a.offsetHeight > li.scrollTop + li.clientHeight) li.scrollTo({ top: y - li.clientHeight / 2, behavior: 'smooth' }); }
+        }
+        function sheet(on) { root.classList.toggle('open', on); if (on) $('.v__x').focus(); }
+        document.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-device],[data-mode],[data-ruler],[data-sheet],.v__item'); if (!t) return; var d = t.dataset;
+          if (d.device) { device(d.device); setTimeout(play, 250); }
+          else if (d.mode) { mode = d.mode; text(); size(); if (frame.contentWindow.Show) frame.contentWindow.Show.mode(cur.id, mode); }
+          else if ('ruler' in d) { ruler = !ruler; text(); if (frame.contentWindow.Show) frame.contentWindow.Show.ruler(ruler); }
+          else if (d.sheet) sheet(d.sheet === 'on');
+          else { sheet(false); if (t.hash === location.hash) { e.preventDefault(); open(); } }
+        });
+        $$('.v__item').forEach(function (a) { var v = a.querySelector('video'); a.addEventListener('mouseenter', function () { v.play().catch(function () {}); }); a.addEventListener('mouseleave', function () { if (a.getAttribute('aria-current') !== 'true') v.pause(); }); });
+        addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+        addEventListener('hashchange', open); addEventListener('resize', size); document.fonts.ready.then(size); open();
       })();
     </script>
   </body>
 </html>
-<style>
-  body { background: var(--bg-grey); }
-  .v { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); height: 100dvh; }
-  .v__side { overflow: auto; padding: 40px 32px; background: #fff; }
-  .v__back { display: inline-block; padding: 8px 0; color: var(--link); margin-bottom: 24px; }
-  h1 { font-size: 32px; line-height: 1.2; font-weight: 500; text-transform: none; margin-bottom: 16px; }
-  h2 { font-size: 17px; font-weight: 500; text-transform: none; margin: 32px 0 8px; }
-  p, li { color: var(--text-muted); font-size: 16px; line-height: 1.5; }
-  ol { padding-left: 20px; list-style: decimal; display: grid; gap: 8px; }
-  .v__btn { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 32px; border-radius: 8px; background: var(--c-blue); color: #fff; text-decoration: none; font-weight: 500; }
-  .v__btn:hover { background: var(--c-blue-hover); }
-  .v__dev a { color: var(--link); display: inline-block; padding: 6px 0; }
-  .v__stage { display: flex; flex-direction: column; min-width: 0; padding: 20px 0; gap: 16px; }
-  .v__tabs { display: flex; justify-content: center; gap: 4px; }
-  .v__tabs button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+)}
+<style is:global>
+  .v { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100dvh; background: var(--bg-grey); }
+  .v h1, .v h2 { text-transform: none; letter-spacing: 0; font-weight: 500; line-height: 1.2; margin: 0; }
+  .v__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .v__top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 16px 32px; }
+  .v__top a, .v__code a, .v__back { color: var(--link); text-decoration: none; padding: 10px 0; } .v__top a:hover, .v__code a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .v__full { justify-self: end; } .v__top .v__back { justify-self: start; }
+  .v__tabs { display: flex; gap: 4px; }
+  .v__tabs button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 15px; transition: background .2s; }
   .v__tabs button[aria-pressed='true'] { background: #fff; font-weight: 500; }
-  .v__fit { flex: 1; position: relative; min-height: 0; overflow: hidden; }
-  .v__dev2 { position: absolute; left: 50%; top: 0; padding: 12px; background: #222a34; transform-origin: top center; }
-  iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+  .v__stage { flex: 1; min-height: 0; margin: 4px 32px 28px; display: flex; gap: 40px; align-items: flex-start; justify-content: center; }
+  .v__about { width: 300px; flex: none; padding-top: 24px; display: grid; gap: 24px; }
+  .v__about h2 { font-size: 28px; text-wrap: balance; } .v__about p { margin-top: 12px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+  .v__modes { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #fff; }
+  .v__modes button { flex: 1; min-height: 52px; padding: 0 24px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 18px; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s; }
+  .v__modes button[aria-pressed='true'] { background: var(--c-blue); color: #fff; }
+  .v__rule { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font-size: 15px; } .v__rule:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .v__dev { flex: none; position: relative; }
+  .v__frame { padding: 12px; background: #222a34; transform-origin: 0 0; border-radius: 20px; } .v__frame iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; background: #fff; display: block; }
+  .v[data-view='phone'] .v__frame { border-radius: 44px; } .v[data-view='phone'] iframe { border-radius: 32px; }
+  .v:not([data-view='phone']) .v__stage { flex-direction: column; gap: 20px; align-items: center; justify-content: flex-start; }
+  .v:not([data-view='phone']) #about { width: 100%; max-width: 1100px; padding: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; } .v:not([data-view='phone']) #about p { margin-top: 6px; max-width: 76ch; } .v:not([data-view='phone']) #about h2 { font-size: 24px; } .v:not([data-view='phone']) #about > div + div { flex: none; text-align: center; }
+  .v__list { position: relative; overflow: auto; background: #fff; padding: 28px 16px 32px; scrollbar-width: thin; }
+  .v__head { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; } .v__head h1 { font-size: 24px; }
+  .v__list h2 { font-size: 15px; font-weight: 400; color: var(--text-muted); margin: 20px 8px 8px; }
+  .v__list ul { display: grid; gap: 4px; }
+  .v__item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; border-radius: 12px; color: var(--text); text-decoration: none; transition: background .2s; }
+  .v__item:hover { color: var(--text); background: var(--bg-grey); } .v__item[aria-current='true'] { background: #e4ebff; }
+  .v__pic { display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #e9ecf2; } .v__pic video { width: 100%; height: 100%; object-fit: cover; }
+  .v__item b { display: block; font-weight: 500; font-size: 16px; line-height: 1.25; } .v__item b + span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--text-muted); }
+  .v__code { display: grid; margin-top: 24px; padding: 0 8px; } .v__code h2 { margin-inline: 0; } .v__code a { font-size: 15px; padding: 6px 0; }
+  .v__bar, .v__x, .v__shade, .v .m { display: none; }
+  @media (max-width: 1099px) {
+    .v { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+    .v__top, #about { display: none !important; } .v .m { display: block; }
+    .v__main { flex: 1; } .v .v__stage { margin: 0; display: block; overflow: hidden; } .v .v__dev { height: 100%; } .v .v__frame { height: 100%; padding: 0; border-radius: 0; transform: none; } .v .v__frame iframe { border-radius: 0; }
+    .v__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 16px; background: #222a34; color: #fff; }
+    .v__bar > button { flex: 1; min-width: 0; min-height: 48px; border: 0; padding: 0; background: none; color: #fff; text-align: left; } .v__bar small { display: block; font-size: 13px; line-height: 1.3; color: #b9c1ce; } .v__bar b { display: block; font-weight: 500; font-size: 16px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v__bar > button { position: relative; padding-right: 28px; } .v__bar > button::after { content: ''; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; border: solid #fff; border-width: 2px 0 0 2px; transform: translateY(-20%) rotate(45deg); }
+    .v__bar .v__modes { background: #38424f; border-radius: 8px; } .v__bar .v__modes button { min-height: 40px; padding: 0 14px; font-size: 15px; color: #fff; border-radius: 6px; }
+    .v__list { position: fixed; z-index: 3; inset: auto 0 0; max-height: 88dvh; padding-top: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; transform: translateY(102%); visibility: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s .3s; overscroll-behavior: contain; }
+    .open .v__list { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .v__x { display: block; width: 44px; height: 44px; margin-right: -8px; border: 0; background: none; font-size: 30px; line-height: 1; color: var(--text-muted); }
+    .v__shade { display: block; position: fixed; z-index: 2; inset: 0; background: rgb(20 26 36 / .5); opacity: 0; pointer-events: none; transition: opacity .3s; } .open .v__shade { opacity: 1; pointer-events: auto; }
+    .v__list .v__back { padding: 4px 8px; } .v__about.m { width: auto; padding: 12px 8px 0; } .v__list .v__about h2 { font-size: 20px; color: var(--text); font-weight: 500; margin: 0; } .v__about.m p { margin-top: 6px; }
+  }
 </style>

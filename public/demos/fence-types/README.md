@@ -2,7 +2,7 @@
 
 Те же стандарты отступов, что на странице "Компания".
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/fence-types/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/spacing/#space-fence
 
 ## Что взять
 

@@ -2,12 +2,11 @@
 
 Между рядами полей было 0 px, стало 20 px на телефоне и 24 px от 768 px.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/form-spacing/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/spacing/#space-terra
 
 ## Что взять
 
 * `form-spacing.css`
-* `form-spacing.js`
 
 ## Как работает
 

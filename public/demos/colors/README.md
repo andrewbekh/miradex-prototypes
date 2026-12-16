@@ -2,7 +2,7 @@
 
 Сначала цвет, затем покрытие, в котором этот цвет есть.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/colors/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/product/#colors
 
 ## Что взять
 
@@ -20,4 +20,4 @@
 
 * Мгновенная смена товара без перезагрузки. На сайте достаточно обычного перехода по ссылке.
 
-Открыть локально: `index.html` двойным кликом, папка `_page` должна лежать рядом.
+Открыть локально: `../product-card/index.html`, там эта часть стоит на полной странице.

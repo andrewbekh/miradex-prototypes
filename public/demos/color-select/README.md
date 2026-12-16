@@ -2,7 +2,7 @@
 
 Плитки вместо выпадающего списка: цвет, модель, размер.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/color-select/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/hormann/
 
 ## Что взять
 

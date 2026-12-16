@@ -8,3 +8,4 @@
 .pop__h{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 4px 16px;color:var(--ink);font-weight:500}
 .pop__h button{width:44px;height:44px;font-size:28px;line-height:1;color:var(--grey)}
 .pop__f{padding:16px}
+.pp__box{position:absolute;inset:0 0 auto;aspect-ratio:1;pointer-events:none}.pp__box .pp{pointer-events:auto}

@@ -4,7 +4,6 @@
 @media (min-width:768px){.form-calculator__row{row-gap:24px}}
 
 /* ниже только декорации прототипа: повтор текущей вёрстки сайта */
-.was .form-calculator__row{row-gap:0}
 .form-calculator__row{display:grid;column-gap:32px}
 .form-label-wrapper{margin-bottom:6px;line-height:19px}.form-label{font-size:14px;font-weight:500;color:var(--ink)}
 .fs{padding:16px;border-radius:var(--r-l);background:var(--blue-soft)}.fs .title{color:var(--ink);font-weight:500;margin-bottom:12px}

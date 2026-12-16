@@ -77,11 +77,6 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .card__price{margin-top:auto;padding-top:8px;color:var(--ink);font-weight:500;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
 .card__price s{font-weight:400;font-size:13px;color:var(--grey)}
 
-/* служебная полоса прототипа, в вёрстку сайта не идёт */
-.demo{display:flex;gap:4px;align-items:center;padding:6px 8px;background:#222a34;color:#fff;font-size:13px;overflow:auto;scrollbar-width:none}
-.demo span{padding:0 8px;color:#aab2bf;white-space:nowrap}
-.demo button{flex:none;min-height:36px;padding:0 12px;border-radius:var(--r-s);color:#fff}
-.demo button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .toast{position:fixed;z-index:90;left:16px;right:16px;bottom:24px;margin:auto;max-width:420px;padding:14px 16px;border-radius:var(--r-m);background:var(--ink);color:#fff;font-size:14px;opacity:0;transform:translateY(12px);transition:.25s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:none}
 

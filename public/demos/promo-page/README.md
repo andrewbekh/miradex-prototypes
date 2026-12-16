@@ -2,7 +2,7 @@
 
 Сверху карточки акций со сроком, ниже товары. Карточка фильтрует список под ней.
 
-Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/promo-page/
+Посмотреть: https://andrewbekh.github.io/miradex-prototypes/tasks/promo/
 
 ## Что взять
 
