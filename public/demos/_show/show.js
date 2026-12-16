@@ -23,7 +23,7 @@
     anchors: { el: '.anchors', fixed: 1, go: () => click('.anchors a[href="#montazh"]'), wait: 900 },
     calculator: { el: '.calc' },
     covers: { el: '.calc [data-d=cov]', go: () => { $('.calc [data-d=cov]').open = true; }, undo: () => { $('.calc [data-d=cov]').open = false; } },
-    'sticky-cart': { el: '.cartbar', fixed: 1, go: () => scrollTo({ top: R($('#harakteristiki')).top + scrollY - 160, behavior: calm ? 'auto' : 'smooth' }), wait: 900 },
+    'sticky-cart': { el: '.cartbar', fixed: 1, go: () => scrollTo({ top: R($('.specs')).top + scrollY - 160, behavior: calm ? 'auto' : 'smooth' }), wait: 900 },
     video: { el: '.gal', go: () => S.gallery.go(1) },
     'video-guide': { el: '#montazh .vids' },
     blog: { el: '#blog', mode: (k) => $('#blog').dispatchEvent(new CustomEvent('view', { detail: k })) },

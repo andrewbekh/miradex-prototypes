@@ -31,12 +31,13 @@ for (const s of slugs) for (const w of [360, 390, 768, 1024, 1440]) {
   await p.evaluate(() => document.querySelector('[data-more]').click()); ok('все 19 цветов', (await p.$$('.colors__tile')).length === 19, (await p.$$('.colors__tile')).length);
   await p.evaluate(() => document.querySelector('.calc__add').click()); ok('второй размер', (await p.$$('.calc__row')).length === 2);
   const t = await txt(p, '[data-total]'); await shot(p, 'x-card-top');
-  for (const [i, id] of [[3, 'montazh'], [1, 'opisanie'], [4, 'mostri'], [0, 'razmeri']]) {
+  for (const [i, id] of [[2, 'montazh'], [1, 'opisanie'], [0, 'razmeri']]) {
     await p.evaluate((i) => document.querySelectorAll('.anchors a')[i].click(), i); await wait(1400);
     const r = await p.evaluate((id) => { const e = document.getElementById(id), h = e.classList.contains('sec') ? e.querySelector('h2') : e, n = document.querySelector('.anchors').getBoundingClientRect(); return { gap: Math.round(h.getBoundingClientRect().top - n.bottom), cur: document.querySelector('.anchors [aria-current=true]').textContent, bar: document.querySelector('.cartbar').classList.contains('on') }; }, id);
     ok(`якорь ${id}`, r.gap >= 0 && r.gap < 100, JSON.stringify(r)); if (id === 'opisanie') { ok('цена в липкой корзине', (await txt(p, '.cartbar__p')).startsWith(t), t); await shot(p, 'x-card-sticky'); }
   }
-  await p.evaluate(() => document.querySelectorAll('.anchors a')[3].click()); await wait(1400); const on = await p.$eval('.up', (e) => getComputedStyle(e).visibility);
+  await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await wait(1500); ok('внизу страницы пункт не выделен', !(await p.$('.anchors a[aria-current=true]')));
+  await p.evaluate(() => document.querySelectorAll('.anchors a')[2].click()); await wait(1400); const on = await p.$eval('.up', (e) => getComputedStyle(e).visibility);
   await p.evaluate(() => document.querySelector('.up').click()); await wait(1800); const z = await p.evaluate(() => [scrollY, document.querySelectorAll('.anchors a[aria-current=true]').length, getComputedStyle(document.querySelector('.up')).visibility]);
   ok('стрелка наверх', on === 'visible' && z[0] === 0 && z[1] === 0 && z[2] === 'hidden', [on, ...z].join(' '));
   ok('без ошибок', !p.errs.length, p.errs.join()); await p.close();

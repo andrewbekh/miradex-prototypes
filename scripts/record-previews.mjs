@@ -21,7 +21,7 @@ const wide = (off) => ({ ...spacing([1100, 720], off), crop: [0, 720] });
 const V = {
   // bars: оставить липкие полосы. crop: [x, ширина] вырезать квадрат из широкой страницы. poster: доля длины для статичного кадра
   colors: { page: 'product-card', prep: top('.colors', 14), play: async (t) => { for (const i of [5, 2, 7]) { await t.tap(`.colors__list>:nth-child(${i})`); await wait(700); } } },
-  anchors: { bars: 1, page: 'product-card', prep: top('.anchors', 0), play: async (t) => { for (const i of [2, 4]) { await t.tap(`.anchors a:nth-child(${i})`); await wait(1150); } await t.tap('.up'); await wait(1150); } },
+  anchors: { bars: 1, page: 'product-card', prep: top('.anchors', 0), play: async (t) => { for (const i of [2, 3]) { await t.tap(`.anchors a:nth-child(${i})`); await wait(1150); } await t.tap('.up'); await wait(1150); } },
   calculator: { page: 'product-card', size: 420, prep: top('.calc', 16), play: async (t) => { await t.tap('.calc__size:nth-child(2)'); await wait(600); await t.tap('.calc__qty button:last-child'); await wait(250); await t.tap('.calc__qty button:last-child'); await wait(400); await t.to('.calc__row', 8); await wait(500); } },
   covers: { page: 'product-card', size: 420, prep: async (t) => { await t.run(() => { document.querySelector('[data-d=cov]').open = true; }); await t.to('[data-d=cov]', 12, false); }, play: async (t) => { await wait(500); for (const i of [4, 2]) { await t.tap(`.calc__cov button:nth-child(${i})`); await wait(900); } } },
   'sticky-cart': { bars: 1, page: 'product-card', prep: top('.price', 120), play: async (t) => { await wait(500); await t.to('#opisanie', 80); await wait(700); await t.tap('.cartbar .btn'); await wait(1200); } },

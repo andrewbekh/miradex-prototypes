@@ -1,12 +1,12 @@
 /* Навигация по якорям. --stick это высота того, что уже прилипло сверху (корзина), по умолчанию 0 */
 .anchors{position:sticky;top:var(--stick,0px);z-index:20;margin:16px -16px 0;background:var(--bg);border-bottom:1px solid var(--line);transition:top .25s var(--ease)}
-.anchors__row{display:flex;overflow:auto hidden;scrollbar-width:none;padding-inline:8px;max-width:1312px;margin:auto}
+.anchors__row{display:flex;overflow:auto hidden;scrollbar-width:none;padding-inline:6px;max-width:1312px;margin:auto}
 .anchors__row::-webkit-scrollbar{display:none}
-.anchors a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;font-weight:500;font-size:15px;color:var(--grey);position:relative;transition:color .2s}
-.anchors a::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue);transform:scaleX(0);transition:transform .25s var(--ease)}
+.anchors a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 10px;font-weight:500;font-size:15px;color:var(--grey);position:relative;transition:color .2s}
+.anchors a::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue);transform:scaleX(0);transition:transform .25s var(--ease)}
 .anchors a[aria-current=true]{color:var(--ink)}.anchors a[aria-current=true]::after{transform:none}
 [data-slot=anchors]{display:contents}
-@media (min-width:960px){.anchors{margin-inline:-12px}.anchors__row{padding:0}}
+@media (min-width:960px){.anchors{margin-inline:-12px}.anchors__row{padding:0}.anchors a{padding:0 12px}.anchors a::after{left:12px;right:12px}}
 /* стрелка наверх */
 .up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 4px 16px rgb(34 42 52/.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s,background .2s}
 .up.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s}

@@ -73,8 +73,7 @@
         <button class="btn btn--wide" type="button" data-buy>Добави в количка</button></div>
         <div data-slot="after-buy"></div></div>
     </div>
-    <section class="sec" id="opisanie"><h2>Описание</h2><p>Оградни секции Sigma са подредени метални пана. Разстоянието между ламелите пропуска въздух и пази двора от чужди погледи.</p><p>Поцинкована стомана от KG Dongbu Steel, Южна Корея. Не изисква пребоядисване и специална поддръжка.</p></section>
-    <section class="sec" id="harakteristiki"><h2>Характеристики</h2><dl class="specs"></dl></section>
+    <section class="sec" id="opisanie"><h2>Описание</h2><div class="descr"><div class="descr__t"><p>Оградни секции Sigma са подредени метални пана. Разстоянието между ламелите пропуска въздух и пази двора от чужди погледи.</p><p>Поцинкована стомана от KG Dongbu Steel, Южна Корея. Не изисква пребоядисване и специална поддръжка.</p></div><dl class="specs"></dl></div></section>
     <section class="sec" id="montazh"><h2>Монтаж</h2><div data-slot="video"></div><a class="doc" href="https://miradex.bg/image/catalog/documents/pdf/Miradex-Rukovodstvo-za-montazh-Sigma.pdf" target="_blank" rel="noopener">${ic.doc}PDF ръководство за инсталиране</a></section>
     <section class="sec" id="mostri"><h2>Безплатна мостра</h2><div class="samples"><p>Преценете текстурата, цвета и качеството на място, на сянка и на слънце. Транспортът е за наша сметка.</p><button class="btn" type="button" data-sample>Поръчай безплатна мостра</button></div></section>
     <section class="sec" id="podobni"><h2>Подобни продукти</h2><div class="grid" data-similar></div></section>

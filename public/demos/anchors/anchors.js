@@ -3,7 +3,7 @@
   const S = window.Shop, slot = S.$('[data-slot=anchors]');
   if (!slot) return;
   document.body.classList.add('hdr-free'); // шапка уезжает, чтобы не собирать этажерку из трёх полос
-  const items = [['razmeri', 'Размери и цена'], ['opisanie', 'Описание'], ['harakteristiki', 'Характеристики'], ['montazh', 'Монтаж'], ['mostri', 'Мостра']];
+  const items = [['razmeri', 'Размери и цена'], ['opisanie', 'Описание'], ['montazh', 'Монтаж']];
   slot.innerHTML = `<nav class="anchors" aria-label="Раздели на страницата"><div class="anchors__row">${items.map(([id, t]) => `<a href="#${id}" aria-current="false">${t}</a>`).join('')}</div></nav>`;
   const nav = slot.firstChild, row = nav.firstChild, links = [...row.children], secs = items.map(([id]) => document.getElementById(id));
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -37,7 +37,7 @@
     if (Date.now() < lock) return;
     const y = stick() + nav.offsetHeight + 80; let i = -1;
     secs.forEach((s, k) => { if (s.getBoundingClientRect().top + Math.max(0, pad(s)) <= y) i = k; });
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1;
+    if (secs[secs.length - 1].getBoundingClientRect().bottom <= y) i = -1; // ниже уже не о товаре: статьи, мостра, похожие
     set(i);
   }, { passive: true });
 })();
