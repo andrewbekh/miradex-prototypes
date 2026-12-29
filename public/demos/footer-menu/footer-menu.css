@@ -1,0 +1,25 @@
+/* ПРЕДЛОЖЕНИЕ «Футер на телефоне»: четыре раздела ссылок схлопнуты в раскрывашки */
+@media (max-width:767px){
+  body:not(.was) .footer__right > .row{display:block!important;margin:24px 0 0!important}
+  body:not(.was) .footer__right > .row > .col-12{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border-top:1px solid var(--greys-200,#eaecf0)}
+  body:not(.was) .footer__right > .row > .col-12:last-child{border-bottom:1px solid var(--greys-200,#eaecf0)}
+  body:not(.was) .footer__right .footer__title{position:relative;display:flex;align-items:center;min-height:56px;margin:0!important;padding:0 32px 0 0;font-size:16px!important;line-height:24px;font-weight:500;color:var(--greys-900,#222a34);cursor:pointer;user-select:none}
+  body:not(.was) .footer__right .footer__title::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+  body:not(.was) .footer__right .fm--open > .footer__title::after{transform:rotate(-135deg);margin-top:-2px}
+  body:not(.was) .footer__right .footer-nav{display:none!important;margin:0!important;padding:0 0 16px!important}
+  body:not(.was) .footer__right .fm--open > .footer-nav{display:grid!important;gap:12px}
+  body:not(.was) .footer__right .footer-nav-item{margin:0!important}
+}
+@media (max-width:767px){body:not(.was) .footer__left{padding-bottom:0!important}body:not(.was) .footer__right > .row{margin-top:32px!important}}
+/* зона нажатия у каждой ссылки 44 px по высоте, строки без зазоров между зонами */
+@media (max-width:767px){body:not(.was) .footer__right .fm--open > .footer-nav{gap:0;padding:0 0 8px!important}body:not(.was) .footer__right .footer-nav-item__link{display:flex!important;align-items:center;min-height:44px;padding:10px 0;line-height:24px}}
+/* низ футера на телефоне: у иконок соцсетей зона нажатия 44 px, ряды не впритык */
+@media (max-width:767px){
+  body:not(.was) .footer__bottom > .container{display:flex!important;flex-direction:column;align-items:center;gap:20px;padding-top:24px!important;padding-bottom:24px!important}
+  body:not(.was) .footer__bottom .social{order:1;display:flex!important;justify-content:center;gap:4px;margin:0!important}
+  body:not(.was) .footer__bottom .social__link{display:flex!important;align-items:center;justify-content:center;width:44px;height:44px;margin:0!important}
+  body:not(.was) .footer__bottom .payment-icons{order:2;display:flex!important;justify-content:center;gap:12px;margin:0!important}
+  body:not(.was) .footer__bottom .payment-icons img{margin:0!important}
+  body:not(.was) .footer__copy{order:3;margin:0!important}
+}
+@media (max-width:767px){body:not(.was) .footer__bottom .social__link svg{width:24px!important;height:24px!important;flex:none}}

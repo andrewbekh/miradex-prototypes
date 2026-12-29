@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_1" data-name="Слой 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #7a92ff;
+        stroke-linejoin: round;
+        stroke-width: 25px;
+      }
+    </style>
+  </defs>
+  <polygon class="cls-1" points="13.98 99.02 13.98 167.94 221.49 248.61 221.49 169.2 13.98 99.02"/>
+  <polygon class="cls-1" points="286.02 123.22 221.49 169.2 221.49 248.61 286.02 196.28 286.02 123.22"/>
+  <polygon class="cls-1" points="77.32 58.21 286.02 123.22 221.49 169.2 13.98 99.02 77.32 58.21"/>
+  <line class="cls-1" x1="80.38" y1="118.7" x2="142.93" y2="77.21"/>
+  <line class="cls-1" x1="142.93" y1="143.97" x2="205.49" y2="102.47"/>
+</svg>

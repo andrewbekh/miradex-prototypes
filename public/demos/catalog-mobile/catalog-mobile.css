@@ -6,14 +6,14 @@
 .cat__models button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cat__bar{position:sticky;top:56px;z-index:20;margin-inline:-16px;background:var(--bg);border-bottom:1px solid var(--line)}
 .cat__tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 0}
-.cat__tools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:var(--r-s);background:#fff;color:var(--ink);font-weight:500;font-size:15px}
+.cat__tools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:var(--r-s);background:#fff;border:1px solid #d0d5dd;box-shadow:0 1px 2px rgba(16,24,40,.05);color:var(--ink);font-weight:500;font-size:15px}
 .cat__tools i{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--blue);color:#fff;font-size:13px}
 .cat__quick{display:flex;gap:8px;overflow:auto hidden;scrollbar-width:none;padding:8px 16px}
 .pill{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:#eceff3;color:var(--ink);font-size:14px}
 .pill[aria-pressed=true]{background:var(--blue);color:#fff}
 .cat__n{padding:16px 0 12px;font-size:14px;display:flex;justify-content:space-between;gap:16px;min-height:52px}
 .cat__n button{color:var(--blue-deep);text-decoration:underline;padding:10px;margin:-10px}
-.card__covers{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.card__covers{display:flex;flex-wrap:nowrap;gap:4px;margin-top:4px;overflow:auto hidden;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;scroll-padding-inline:12px}.card__covers::-webkit-scrollbar{display:none}.card__covers button{flex:none;white-space:nowrap} /* покрытия одной строкой, лишнее листается */
 .card__covers button{position:relative;min-height:32px;padding:0 8px;border-radius:var(--r-s);background:#eceff3;font-size:12px;color:var(--ink)}
 .card__covers button::before{content:'';position:absolute;inset:-4px -2px}
 .card__covers button[aria-pressed=true]{background:var(--blue-soft);color:var(--blue-deep);font-weight:500}
@@ -26,14 +26,31 @@
 .sheet__p{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:auto;max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .3s var(--ease)}
 .sheet.on .sheet__p{transform:none}
 .sheet__h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:18px;font-weight:500;color:var(--ink)}
-.sheet__h button{width:44px;height:44px;margin-right:-12px;font-size:28px;line-height:1;color:var(--grey)}
+.sheet__h button{width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;font-size:28px;line-height:1;color:var(--grey);cursor:pointer}
 .sheet__b{overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;display:grid;gap:24px}
 .sheet__b h3{font-size:16px;margin-bottom:12px}
 .sheet__f{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts .pill{display:flex;align-items:center;gap:6px}.opts .pill small{opacity:.7}.opts .pill:disabled{opacity:.4}
 .swf{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
-.swf button{font-size:12px;line-height:1.25;color:var(--ink);display:grid;gap:6px;justify-items:center;align-content:start}
+.swf button{font-size:12px;line-height:var(--lh,1.2);color:var(--ink);display:grid;gap:6px;justify-items:center;align-content:start}
 .swf img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-m)}
 .swf button[aria-pressed=true] img{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--blue)}.swf button:disabled{opacity:.3}
 .sort{display:grid}.sort button{display:flex;justify-content:space-between;min-height:52px;align-items:center;color:var(--ink);text-align:left;border-bottom:1px solid var(--line)}.sort button[aria-pressed=true]{font-weight:500;color:var(--blue-deep)}.sort button[aria-pressed=true]::after{content:'';width:6px;height:12px;margin-right:6px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (min-width:960px){.cat__bar{top:72px;margin:0}.cat__tools{grid-template-columns:180px 220px;padding-inline:0}.cat__quick,.cat__models{padding-inline:0;margin-inline:0}}
+/* список сортировки без серой подложки и рамки браузера: только линии между пунктами */
+.sort button{width:100%;padding:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;font-size:16px;cursor:pointer}.sort button:last-child{border-bottom:0}
+/* цвета в фильтре: у кнопок была серая подложка и отступы браузера, колонки растягивались по длине названия.
+   Теперь 3 равные колонки, плитки одного размера, без подложки, подпись 13 px по центру */
+.swf{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.swf button{min-width:0;padding:0;background:none;border:0;border-radius:0;font:inherit;font-size:13px;line-height:18px;text-align:center;color:var(--ink);cursor:pointer}
+/* фильтры открываются на весь экран, сортировка остаётся шторкой снизу */
+.sheet[data-mode=filter] .sheet__p{top:0;max-width:none;max-height:none;height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
+/* быстрые фильтры: больше воздуха под кнопками, скругление как у остальных кнопок, а не пилюли */
+.cat__quick{padding-top:16px}
+.pill{border-radius:var(--r-s)}
+/* в фильтре сначала 8 цветов, девятая плитка «+N» открывает остальные, как в плитках цветов на карточке */
+.swf .swf__more{padding:0;border:0;background:none;cursor:pointer;display:block}
+.swf__more span{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:var(--r-m);background:var(--blue-soft,#eef2ff);color:var(--blue-deep,#4d6fd6);font-size:20px;font-weight:500}
+.swf .swf__more{align-self:start;margin:0}
+/* лента покрытий в карточке: зона нажатия кнопок выходит на 4 px вверх и вниз, даём ей место, чтобы лента не сдвигалась по вертикали */
+.card__covers{padding-block:4px;margin-top:0;margin-bottom:-4px}

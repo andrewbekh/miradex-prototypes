@@ -1,0 +1,8 @@
+/* ПРЕДЛОЖЕНИЕ «Lyon: описание и пустое место». На сайте так же */
+/* блок описания: ссылки отдельной строкой без сдвига, вместо пустых строк ровный отступ 16 px */
+body:not(.was) .main-product__help .title:has(> br:only-child){display:none}
+body:not(.was) .main-product__help:has(> p) > * + *{margin-top:16px}
+body:not(.was) .main-product__help .title > a{display:block;margin-left:0}
+/* две пустые секции сайта по 96 px перед «Подобни продукти» */
+body:not(.was) section.section:has(> .container):not(:has(> .container > *)){display:none}
+body:not(.was) section.installproduct_innerwrap:not(:has(.installproduct_inner > *)){display:none}

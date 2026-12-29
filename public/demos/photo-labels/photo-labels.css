@@ -1,0 +1,5 @@
+/* ПРАВКА ДЛЯ САЙТА «Фото товара: метки на одной линии» (photo-labels).
+   Метка «Отстъпка» и стрелки стоят на 2 × --padding от края фото (32 px), а до 991 px на 0.5 × --padding (8 px),
+   а наклейка «Двулицев» всегда на 32 и 36 px. На телефоне она отъезжает от остальных. Ставим ей тот же отступ. */
+body:not(.was) .main-product__images .slider-wrapper > .sticker-bottom{left:calc(2*var(--padding));bottom:calc(2*var(--padding))}
+@media (max-width:991px){body:not(.was) .main-product__images .slider-wrapper > .sticker-bottom{left:calc(.5*var(--padding));bottom:calc(.5*var(--padding))}}

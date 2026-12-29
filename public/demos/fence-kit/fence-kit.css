@@ -1,0 +1,70 @@
+/* ПРЕДЛОЖЕНИЕ «Комплект за оградата» */
+body.was .kit-row,body.was .kit-add{display:none!important}
+/* конструкция и профили больше не в калькуляторе */
+body:not(.was) .calc__ex{display:none!important}
+
+/* строка под ценой */
+body:not(.was) .kit-row{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:12px 12px 12px 12px;border:0;border-radius:var(--r-m,12px);background:#fff;box-shadow:inset 0 0 0 1px var(--greys-200,#eaecf0);text-align:left;cursor:pointer;font:inherit;color:var(--greys-900,#222a34)}
+body:not(.was) .kit-row--on{box-shadow:inset 0 0 0 1.5px var(--primary-500,#7a8fff)}
+.kit-row__ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue-soft,#eef2ff);color:var(--primary-500,#7a8fff)}
+.kit-row__t{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+.kit-row__t b{font-size:15px;line-height:20px;font-weight:600}
+.kit-row__t small{font-size:13px;line-height:18px;color:var(--greys-500,#667085);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kit-row__p{flex:none;font-size:15px;font-weight:600;color:var(--primary-500,#7a8fff);white-space:nowrap}
+.kit-row--on .kit-row__p{color:var(--greys-900,#222a34)}
+.kit-row__ch{flex:none;width:8px;height:8px;margin:0 4px 0 2px;border:solid var(--greys-500,#667085);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+
+/* шторка: снизу на телефоне, справа на компьютере */
+html.kit-open{overflow:hidden}
+.kit{position:fixed;inset:0;z-index:10000}
+.kit[hidden]{display:none}
+.kit__bg{position:absolute;inset:0;background:rgba(16,24,40,.45);opacity:0;transition:opacity .2s}
+.kit.on .kit__bg{opacity:1}
+.kit__p{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:92dvh;background:#fff;border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .25s ease;color:var(--greys-900,#222a34);font-size:14px;line-height:20px}
+.kit.on .kit__p{transform:none}
+@media (min-width:768px){.kit__p{left:auto;top:0;width:440px;max-height:none;border-radius:16px 0 0 16px;transform:translateX(100%)}}
+.kit__head{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 8px 16px;border-bottom:1px solid var(--greys-200,#eaecf0)}
+.kit__head h2{margin:0;font-size:18px;line-height:24px;font-weight:600}
+.kit__x{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--greys-500,#667085);cursor:pointer}
+.kit__body{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:0 16px}
+.kit__sec{padding:16px 0;border-bottom:1px solid var(--greys-200,#eaecf0);scroll-margin-top:0}
+.kit__sec:last-child{border-bottom:0}
+.kit__st{display:grid;gap:2px;margin-bottom:10px}
+.kit__st b{font-size:15px;line-height:20px;font-weight:600}
+.kit__st small,.kit__ot small,.kit__line small{font-size:13px;line-height:18px;color:var(--greys-500,#667085)}
+.kit__opts{display:grid;gap:6px}
+.kit__opt,.kit__cover{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 10px 6px 6px;border-radius:var(--r-s,8px);box-shadow:inset 0 0 0 1px var(--greys-200,#eaecf0);cursor:pointer}
+.kit__cover{padding-left:10px;box-shadow:none;padding:0;min-height:44px}
+.kit__opt:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--primary-500,#7a8fff);background:var(--blue-soft,#f5f7ff)}
+.kit__opt input,.kit__chip input{position:absolute;opacity:0;pointer-events:none}
+.kit__cover input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--primary-500,#7a8fff)}
+.kit__opt img,.kit__no{flex:none;width:44px;height:44px;border-radius:6px;object-fit:contain;background:#f2f4f7}
+.kit__no{position:relative}
+.kit__no::after{content:"";position:absolute;left:10px;right:10px;top:21px;height:2px;background:var(--greys-300,#d0d5dd);transform:rotate(-45deg)}
+.kit__ot{flex:1 1 auto;min-width:0;display:grid}
+.kit__ot b{font-weight:500}
+.kit__op{flex:none;font-weight:600;white-space:nowrap}
+.kit__op small{font-weight:400;color:var(--greys-500,#667085)}
+.kit__line{display:flex;align-items:center;gap:10px;margin-top:10px}
+.kit__line[hidden]{display:none}
+.kit__line > span{flex:1 1 auto;min-width:0;display:grid}
+.kit__line > b,.kit__cover > b{flex:none;min-width:72px;text-align:right;font-weight:600;white-space:nowrap}
+.kit__q{flex:none;display:flex;align-items:center;height:40px;border:1px solid var(--greys-200,#eaecf0);border-radius:var(--r-s,8px)}
+.kit__q button{width:40px;height:100%;border:0;background:none;font-size:20px;line-height:1;color:var(--greys-900,#222a34);cursor:pointer}
+.kit__q input{width:36px;height:100%;border:0;padding:0;text-align:center;font:inherit;font-weight:600;background:none;-moz-appearance:textfield}
+.kit__q input::-webkit-inner-spin-button{-webkit-appearance:none}
+.kit__chips{display:flex;gap:6px;overflow-x:auto;padding:2px;margin:0 -2px;scrollbar-width:none}
+.kit__chip{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 4px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--greys-200,#eaecf0);cursor:pointer;white-space:nowrap}
+.kit__chip img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.kit__chip:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--primary-500,#7a8fff);background:var(--blue-soft,#f5f7ff)}
+.kit__foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--greys-200,#eaecf0);display:grid;gap:10px}
+.kit__tot{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.kit__tot span{font-size:13px;color:var(--greys-500,#667085)}
+.kit__tot b{font-size:18px;font-weight:600}
+.kit__buy{width:100%;justify-content:center;white-space:pre}
+
+/* связанные товары: кнопка под карточкой колонны и «Пълдин» */
+body:not(.was) .kit-add{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:var(--r-s,8px);background:var(--blue-soft,#eef2ff);color:var(--primary-500,#5b6fe0);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+body:not(.was) .swiper-slide:has(> .kit-add){display:flex!important;flex-direction:column;height:auto!important}
+body:not(.was) .swiper-slide:has(> .kit-add) > a.product{flex:1 1 auto;height:auto!important;min-height:0}
+.kit__cover input{-webkit-appearance:checkbox!important;appearance:auto!important}

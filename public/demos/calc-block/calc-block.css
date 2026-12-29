@@ -1,0 +1,11 @@
+/* ПРЕДЛОЖЕНИЕ «Блок «Калкулатор»: текст и отступы». На сайте так же */
+/* текст 20 px крупнее заголовка блока: ставим 16 px, как основной текст */
+body:not(.was) .block-calculator-text .text{font-size:16px!important;line-height:24px!important}
+body:not(.was) .block-calculator-text .text ul{margin:0 0 32px;padding-left:20px}
+body:not(.was) .block-calculator-text .text li + li{margin-top:8px}
+/* от кнопки до калькулятора было 64 px пустоты: 24 px */
+body:not(.was) .block-calculator-text{margin-bottom:24px!important}
+body:not(.was) .block-calculator-text__col{padding-bottom:0!important}
+body:not(.was) .block-calculator-text .row{margin-bottom:0!important}
+/* от галереи до блока было 121 px: убираем верхний отступ секции, остаётся отступ галереи */
+body:not(.was) .gallery-feature + .section-lg{padding-top:0}

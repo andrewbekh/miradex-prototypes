@@ -1,0 +1,14 @@
+/* ПРЕДЛОЖЕНИЕ «Подсказка калькулятора: список свёрнут» */
+.hl{display:none}
+body:not(.was) .main-product__help .description:has(+ .hl){display:none}
+body:not(.was) .hl{display:block;margin:8px 0 16px;border-top:1px solid var(--line,#eaecf0);border-bottom:1px solid var(--line,#eaecf0)}
+body:not(.was) .hl summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;list-style:none;cursor:pointer;font-size:14px;color:var(--ink,#222a34)}
+body:not(.was) .hl summary::-webkit-details-marker{display:none}
+body:not(.was) .hl summary::after{content:'';width:8px;height:8px;margin-right:6px;border:solid var(--blue,#7a9bff);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+body:not(.was) .hl[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+body:not(.was) .hl ol{margin:4px 0 0;padding:0 0 16px;list-style:none;counter-reset:hl}
+body:not(.was) .hl li{position:relative;padding-left:28px;counter-increment:hl;font-size:14px;line-height:20px}
+body:not(.was) .hl li + li{margin-top:12px}
+body:not(.was) .hl li::before{content:counter(hl) '.';position:absolute;left:0;top:0;font-weight:600;color:var(--ink,#222a34)}
+body:not(.was) .hl li b{display:block;font-weight:600;color:var(--ink,#222a34)}
+body:not(.was) .hl li span{display:block;margin-top:2px;color:var(--grey,#667085)}

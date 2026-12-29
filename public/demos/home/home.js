@@ -1,5 +1,8 @@
-/* Декорации главной. Место под блок акции: [data-slot=promo] */
+/* Главная снята с miradex.bg (home/live.html). Место под блок акции [data-slot=promo]: сразу под первым экраном сайта.
+   В режиме "Было" блока нет. */
 (function () {
-  const S = window.Shop, root = document.createElement('div'); document.body.prepend(root);
-  root.innerHTML = S.header() + `<main class="wrap"><div class="home__hero"><img src="${S.root}photos/sigma-red-house.jpg" alt=""><h1>Метални огради и фасадна облицовка</h1></div><div data-slot="promo"></div><div class="home__cats"><a href="../catalog/index.html">Метални огради</a><a href="../catalog/index.html">Фасадна облицовка</a><a href="../catalog/index.html">Врати и портали</a></div></main>` + S.footer();
+  const hero = document.querySelector('.home-hero'); if (!hero) return;
+  const sec = document.createElement('section'); sec.className = 'section lv-home';
+  sec.innerHTML = '<div class="container"><div data-slot="promo"></div></div>';
+  hero.after(sec);
 })();

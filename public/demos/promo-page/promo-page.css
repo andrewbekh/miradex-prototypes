@@ -1,11 +1,15 @@
-/* Страница акций: сверху карточки акций со сроком, ниже товары. Карточка фильтрует список. */
+/* Страница акций: сверху карточки акций со сроком, ниже товары. Карточка фильтрует список. В режиме "Было" видна страница сайта */
+body.was .lv-pr{display:none!important}
+body:not(.was) .lv-pr-off{display:none!important}
+.lv-pr{margin-bottom:32px}.lv-pr button{border:0;cursor:pointer;font:inherit}
+.section-catalog .pr__tabs{top:var(--hdr)!important;--bg:#fff}
 .pr__h{font-size:26px;padding-bottom:16px}.pr__h2{margin-top:48px}
 .pr__list{display:grid;gap:16px}
 .pr__c{display:grid;grid-template-rows:auto 1fr auto;text-align:left;border-radius:var(--r-l);overflow:hidden;background:#fff;color:var(--ink)}
 .pr__i{position:relative;display:block;aspect-ratio:2;overflow:hidden}
 .pr__i img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .pr__i i{position:absolute;top:12px;left:12px;font-style:normal;padding:4px 12px;border-radius:var(--r-s);background:var(--mint);color:var(--ink);font-weight:500;font-size:20px}
-.pr__t{padding:16px 16px 12px;font-size:19px;font-weight:500;line-height:1.25}
+.pr__t{padding:16px 16px 12px;font-size:19px;font-weight:500;line-height:var(--lh,1.2)}
 .pr__f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px 16px}
 .pr__d{padding:6px 12px;border-radius:999px;background:#eceff3;font-size:14px}.pr__d b{font-weight:500}
 .pr__m{color:var(--blue-deep);font-weight:500}
@@ -14,3 +18,42 @@
 @media (hover:hover){.pr__c:hover img{transform:scale(1.03)}}
 @media (min-width:640px){.pr__list{grid-template-columns:1fr 1fr;gap:20px}}
 @media (min-width:960px){.pr__h{font-size:40px}.pr__h2{margin-top:72px}.pr__i{aspect-ratio:2.4}.pr__t{font-size:22px;padding:20px 20px 16px}.pr__f{padding:0 20px 20px}.pr__tabs{top:72px;margin-inline:0;padding-inline:0}}
+/* крошки как на остальных страницах сайта */
+.lv-bc{display:none}
+body:not(.was) ol.breadcrumb{display:none}
+body:not(.was) .lv-bc{display:flex;margin:-48px 0 48px}
+/* у кнопки-карточки был стандартный отступ браузера 1px 6px: фото не доходило до краёв и не скруглялось сверху */
+.pr__c{padding:0;border:0;font:inherit}
+/* фон страницы чуть темнее, чтобы белые карточки отделялись */
+body:not(.was){background:#f2f4f7}
+/* заголовок основным цветом текста, как «Акции». Полоса табов без белой подложки и линии: фон страницы, как фильтры в каталоге */
+.pr__h2{color:var(--ink)}
+.section-catalog .pr__tabs{--bg:#f2f4f7;border-bottom:0}
+body.was .section-catalog .pr__tabs{--bg:#f9fafb}
+.section-catalog .pr__tabs button:not([aria-pressed=true]){background:#fff}
+/* табы под шапкой, а не поверх неё */
+.pr__tabs{z-index:9}
+/* табы покрытий той же формы, что выбор покрытия в карточке товара (Hi-Mat и др.): скругление 8, а не пилюля */
+.pr__tabs button{border-radius:var(--r-s)}
+/* секция сайта с overflow:hidden не давала табам липнуть: clip обрезает так же, но липкость работает */
+.section:has(.pr__tabs){overflow:clip}
+.pr__tabs button{border:0}
+/* телефон: товары по два в ряд, как в каталоге, а не одна карточка на весь экран */
+@media (max-width:575px){
+  body:not(.was) .row.grid{margin-inline:-6px}
+  body:not(.was) .row.grid > [class*=col-]{flex:0 0 50%;max-width:50%;padding-inline:6px;padding-bottom:0;margin-bottom:12px}
+  body:not(.was) .row.grid .product__content{padding:12px}
+  body:not(.was) .row.grid .product__title{font-size:16px;line-height:20px}
+  body:not(.was) .row.grid .product__subtitle{font-size:13px;line-height:18px}
+  body:not(.was) .row.grid .products-item__price{flex-direction:column-reverse!important;align-items:flex-start!important;gap:2px}
+  body:not(.was) .row.grid .product__prices--new{font-size:18px;line-height:24px}
+  body:not(.was) .row.grid .product__label{font-size:12px;padding:4px 8px}
+  body:not(.was) .row.grid .product__category_label{font-size:12px}
+}
+@media (max-width:575px){body:not(.was) .row.grid .product{margin-bottom:0}}
+/* интервалы как на остальных страницах: от крошек до заголовка 24 (телефон) и 32, у секции 48 сверху и 24 до контента.
+   У «Всички продукти с отстъпка» межстрочный был 28 при шрифте 32, строки налезали друг на друга */
+body:not(.was) .breadcrumbs:has(+ * .pr__h2), body:not(.was) .breadcrumbs{margin-bottom:0!important}
+body:not(.was) .pr__h2{margin-top:48px!important;margin-bottom:0;font-size:24px;line-height:30px;text-wrap:balance}
+body:not(.was) .lv-pr{margin-bottom:0!important}body:not(.was) .pr__tabs{margin-top:14px} /* у табов свои 10 px сверху, вместе 24 */
+@media (min-width:960px){body:not(.was) .pr__h2{font-size:32px;line-height:40px}}

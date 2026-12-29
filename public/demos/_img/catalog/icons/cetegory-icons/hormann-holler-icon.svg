@@ -1,0 +1,25 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2389_955)">
+<mask id="mask0_2389_955" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<path d="M20 20V0L0 0V20H20Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_2389_955)">
+<path d="M3 17V3H4V17H3Z" fill="#7A9BFF"/>
+<path d="M16 17V3H17V17H16Z" fill="#7A9BFF"/>
+<path d="M13.8889 17V3H15V17H13.8889Z" fill="#7A9BFF"/>
+<path d="M11.6667 17V3H12.7778V17H11.6667Z" fill="#7A9BFF"/>
+<path d="M9.44446 17V3H10.5556V17H9.44446Z" fill="#7A9BFF"/>
+<path d="M7.22229 17V3H8.3334V17H7.22229Z" fill="#7A9BFF"/>
+<path d="M5.00001 17L5 3H6.11112V17H5.00001Z" fill="#7A9BFF"/>
+<path d="M17 17H3V16H17V17Z" fill="#7A9BFF"/>
+<path d="M17 3H3V2H17V3Z" fill="#7A9BFF"/>
+<path d="M18 19V8.446e-08L20 0V19H18Z" fill="#7A9BFF"/>
+<path d="M8.30522e-07 19L0 8.4459e-08L2 0V19H8.30522e-07Z" fill="#7A9BFF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_2389_955">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

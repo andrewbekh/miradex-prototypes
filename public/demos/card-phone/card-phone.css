@@ -1,0 +1,19 @@
+/* ПРЕДЛОЖЕНИЕ «Телефон: карточка товара» (card-phone): в карточке сайта на телефоне пять строк мелкого текста
+   (8, 10, 12 px). Оставляем то, чем товары отличаются: модель, цвет, цена. Покрытие уходит в метку на фото.
+   Размер пано (8 px) и линия над ценой убраны. На компьютере карточка не меняется. */
+.cp-tag,.cp-new{display:none}
+@media (max-width:767px){
+  body:not(.was) .product :is(.cp-pre,.product__tag,.product__price-notice),body:not(.was) .sticker-bottom .cp-old{display:none}
+  body:not(.was) .sticker-bottom .cp-tag{display:inline}
+  body:not(.was) .cp-new{display:flex}
+  body:not(.was) .product .sticker-bottom{font-size:12px}
+  body:not(.was) .product .product__title{font-size:18px;line-height:24px}
+  body:not(.was) .product .product__subtitle{font-size:14px;line-height:20px;margin-top:2px}
+  body:not(.was) .product,body:not(.was) .product .templatedvfg{justify-content:flex-start}
+  /* текст сразу под фото, цена прижата к низу: в ряду цены стоят на одной линии */
+  body:not(.was) .product .templatedvfg{height:auto;flex-grow:1}
+  body:not(.was) .product .templatedvfg1{margin-bottom:8px}
+  body:not(.was) .product .templatedvfg2{height:auto;border-top:0;padding-top:0;margin-top:auto}
+  body:not(.was) .product .product__prices--new{font-size:18px;line-height:24px}
+  body:not(.was) .product .product__prices--old{font-size:12px;line-height:24px}
+}

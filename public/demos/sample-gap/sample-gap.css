@@ -1,0 +1,10 @@
+/* ПРЕДЛОЖЕНИЕ «Безплатна мостра»: отступы вокруг (общим правилом в proto.css), шапка раскрывашки как баннер мостры на главной */
+body:not(.was) .info-block.aos-init:not(.lv-off){padding:0!important;overflow:hidden}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__title{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:111px;padding:16px 200px 16px 24px!important;font-size:16px!important;font-weight:500!important;line-height:18px!important;color:var(--greys-900,#222a34);background:url(/demos/_img/catalog/banners/optimized-20261201/5f1204b64e3e8a6d2d0f892e.webp) right bottom/179px 109px no-repeat}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__title::before{content:none!important}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__title::after{content:'Научете повече ↓';display:block!important;position:static!important;width:auto!important;height:auto!important;background:none!important;border:0!important;transform:none!important;font-size:14px;font-weight:400;line-height:16px;color:var(--primary-500,#7a8fff)}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__title.active::after{content:'Скрий ↑'}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__title > span{display:none!important}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__content{padding:0 24px!important;margin:0!important}
+body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__content.active{padding:8px 24px 24px!important}
+@media (max-width:767px){body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__title{padding:16px 150px 16px 16px!important;min-height:96px;background-size:146px 89px}body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__content{padding:0 16px!important}body:not(.was) .info-block.aos-init:not(.lv-off) > .info-block__content.active{padding:8px 16px 16px!important}}

@@ -1,0 +1,42 @@
+/* Только для показа. Общая основа для изменений задач поверх страниц сайта: переменные и пара базовых классов,
+   которых на сайте нет. Стили самого сайта здесь не трогаются. */
+:root{--blue:#7a9bff;--blue-deep:#5b6da4;--blue-soft:#eef2ff;--mint:#d3f9cd;--ink:#222a34;--grey:#667085;--line:#e4e7ec;--bg:#f9fafb;--red:#d1584f;--r-s:4px;--r-m:8px;--r-l:12px;--ease:cubic-bezier(.2,.7,.2,1);--stick:0px;--hdr:0px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:16px}
+@media (min-width:960px){.wrap{padding-inline:32px}}
+.fld{display:grid;gap:6px}
+.fld label{font-size:14px;font-weight:500;color:var(--ink)}
+.inp{width:100%;height:48px;padding:0 14px;border:1px solid #d0d5dd;border-radius:var(--r-s);background:#fff;color:var(--ink);font-size:16px}
+.toast{display:block!important;position:fixed;z-index:90;left:16px;right:16px;bottom:24px;margin:auto;max-width:420px;padding:14px 16px;border-radius:var(--r-m);background:var(--ink);color:#fff;font-size:14px;opacity:0;transform:translateY(12px);transition:.25s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+/* то, что заменяет изменение */
+.lv-off{display:none!important}
+/* видео внутри галереи сайта */
+.lv-media{position:relative;aspect-ratio:1;overflow:hidden}
+.slider-main-product-nav__slide.lv-media{aspect-ratio:auto}
+@media (max-width:1199px){.slider-main-product__slide.lv-media{aspect-ratio:auto}}
+.lv-media>.gal__slide,.lv-media>.gal__thumb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slider-main-product-nav__slide.lv-media{position:relative;align-self:stretch}
+.lv-media .gal__thumb img{width:100%;height:100%;object-fit:cover}
+/* бейдж скидки не перекрывает плеер */
+.main-product__left:has(.vid[data-on]) .main-product__labels{display:none}
+/* у сайта есть свой .calc (счётчик в корзине): в калькуляторе карточки он не нужен */
+[data-slot=form] .calc{width:auto;height:auto;display:grid;align-items:stretch;justify-content:normal;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+/* кнопки изменений: без рамки и фона браузера, нулевая специфичность, чтобы не спорить со стилями изменений */
+:where([data-slot],.cartbar,.up,.bl) :where(button,input,select){font:inherit;color:inherit}
+:where([data-slot],.cartbar,.bl) :where(button){background:none;border:0;padding:0;cursor:pointer}
+:where(.up){border:0;cursor:pointer}
+/* сайт снимает у полей вид браузера: в изменениях галочка обычная */
+[data-slot] input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox}
+/* лента якорей и липкая корзина встают под прилипшую шапку сайта */
+.anchors{top:calc(var(--hdr) + var(--stick))!important}
+/* секция сайта с overflow:hidden ломает sticky: пока лента не прилипла (lv-fix), она стоит в потоке */
+.anchors:not(.lv-fix){position:static;margin-top:0;margin-bottom:24px}
+/* отступ до галереи как у сайта между заголовком и фото: 24 px */
+.cartbar,.past .cartbar{top:var(--hdr)!important}
+.anchors.lv-fix{transition:transform .25s var(--ease),visibility .25s;position:fixed;left:0;right:0;margin:0;padding-inline:16px}
+@media (min-width:960px){.anchors.lv-fix .anchors__row{max-width:1280px;padding-inline:20px}}
+/* липкая корзина и якоря выезжают из-под шапки, а не поверх неё: раньше при появлении и скрытии полоса на долю секунды накрывала шапку и всё мигало */
+.header-mobile{z-index:30!important}
+@media (min-width:768px){.header-main{z-index:30!important}}
+/* якоря опускаются под корзину плавно, вместе с ней, а не прыжком */
+.anchors{transition:top .25s cubic-bezier(.2,.7,.2,1),transform .25s cubic-bezier(.2,.7,.2,1),visibility .25s!important}

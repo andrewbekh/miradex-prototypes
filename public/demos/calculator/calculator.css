@@ -8,7 +8,7 @@
 .calc__row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border-radius:var(--r-m);background:var(--bg)}
 .calc__rowhead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-weight:500;min-height:24px}
 .calc__rowhead button{color:var(--grey);font-size:14px;padding:10px;margin:-10px;font-weight:400;text-decoration:underline}
-.calc__row .fld:nth-of-type(3){grid-column:1/-1}
+.calc__row .fld:has(.calc__qty){grid-column:1/-1}
 .calc__err{font-size:13px;color:var(--red)}
 .calc__qty{display:grid;grid-template-columns:48px 1fr 48px;border:1px solid #d0d5dd;border-radius:var(--r-s);background:#fff;overflow:hidden}
 .calc__qty input{border:0;height:46px;text-align:center;min-width:0;color:var(--ink);background:none;appearance:textfield;-moz-appearance:textfield}
@@ -25,10 +25,26 @@
 .calc__cov{display:grid;gap:6px;padding-bottom:8px}
 .calc__cov button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:48px;align-items:center;padding:8px 12px;border-radius:var(--r-s);background:var(--bg);text-align:left;color:var(--ink);font-size:14px}
 .calc__cov button[aria-pressed=true]{background:var(--blue-soft);font-weight:500}
-@media (min-width:960px){.calc__sizes{margin:0;padding:0;flex-wrap:wrap}.calc__row{grid-template-columns:1fr 1fr 1fr}.calc__row .fld:nth-of-type(3){grid-column:auto}}
+@media (min-width:960px){.calc__sizes{margin:0;padding:0;flex-wrap:wrap}.calc__row{grid-template-columns:1fr 1fr 1fr}.calc__row .fld:has(.calc__qty){grid-column:auto}}
 
 /* конструкция и закрывающие профили */
 .calc__ex{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px;justify-items:start}.calc__ex legend{padding:0 0 10px;font-size:14px;font-weight:500;color:var(--ink)}
 .calc__frame{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;padding:4px;border-radius:var(--r-m);background:#eceff3}.calc__frame button{min-height:40px;padding:4px;border-radius:var(--r-s);color:var(--ink);font-size:14px}.calc__frame button[aria-pressed=true]{background:var(--blue);color:#fff}
 .calc__cover{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:14px;cursor:pointer}.calc__cover input{flex:none;width:20px;height:20px;accent-color:var(--blue)}
-.calc__how{display:grid;gap:8px;padding:0 0 12px;font-size:14px;line-height:1.4}.calc__all{font-size:14px;line-height:1.4}.calc__ex a,.calc__all a{font-size:14px;color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}.calc__ex .calc__kit{width:100%;padding:0}
+.calc__how{display:grid;gap:8px;padding:0 0 12px;font-size:14px;line-height:var(--lh,1.2)}.calc__all{font-size:14px;line-height:var(--lh,1.2)}.calc__ex a,.calc__all a{font-size:14px;color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}.calc__ex .calc__kit{width:100%;padding:0}
+/* отступы блока на странице: 24 px до заголовка «Калкулатор», 16 px до строки сайта под ним */
+.calc{margin:24px 0 16px}
+/* один размер: поля на всю ширину, без невидимой подложки (фон подложки совпадал с фоном страницы) */
+.calc__row{padding:0;background:none}
+/* несколько размеров: каждый в белой карточке, чтобы их было видно */
+.calc__rows:has(.calc__row + .calc__row) .calc__row{padding:12px;background:#fff;border:1px solid #eaecf0}
+/* выпадающий список как у сайта (selectric): шеврон 20 px #667085 справа */
+select.inp{appearance:none;-webkit-appearance:none;padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath stroke='%23667085' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.667' d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
+/* раскрывашки: заголовок ровно посередине между линиями, содержимое с отступом от заголовка */
+.calc details{padding:0!important}
+.calc summary{min-height:56px}
+.calc details > :not(summary){margin-top:4px!important;padding-bottom:20px!important}
+/* раскрывашки подряд без общего зазора блока, заголовок обычным начертанием */
+.calc details:has(+ details){margin-bottom:-16px}
+.calc summary{font-weight:400}
+.calc details:not(:has(+ details)){border-bottom:1px solid var(--line)}

@@ -1,0 +1,11 @@
+/* ПРЕДЛОЖЕНИЕ «Мостра: приглашение вместо второй кнопки» */
+.si{display:none}
+body:not(.was) .main-product__btns-item:has(.popupsamplebtn){display:none}
+body:not(.was) .si{display:flex;gap:8px;align-items:flex-start;margin:16px 0;color:var(--greys-500,#667085)}
+body:not(.was) .si svg{flex:none;margin-top:2px;stroke:var(--primary-500,#7a9bff)}
+body:not(.was) .si p{margin:0;font-size:14px;line-height:20px}
+body:not(.was) .si a{color:var(--primary-500,#7a9bff);font-weight:500;white-space:nowrap}
+/* иконка по первой строке оптически */
+body:not(.was) .si svg{margin-top:0}
+body:not(.was) .si--done{color:var(--greys-700,#344054)}
+body:not(.was) .si--done svg{stroke:#3f9a5a}

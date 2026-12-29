@@ -67,9 +67,9 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
 
         /* показ подключается снаружи: в коде прототипа его нет */
         function attach() {
-          var d = frame.contentDocument; if (!d || !d.body || !frame.contentWindow.Shop) return; // открыли сайт по ссылке
-          var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = base + '_show/show.css'; d.head.append(l);
-          var s = d.createElement('script'); s.src = base + '_show/show.js'; s.onload = function () { ready = true; play(); }; d.body.append(s);
+          var d = frame.contentDocument; if (!d || !d.body || here().indexOf('/demos/' + page + '/') < 0) return; // открыли сайт по ссылке
+          var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = base + '_show/show.css?' + Date.now(); d.head.append(l);
+          var s = d.createElement('script'); s.src = base + '_show/show.js?' + Date.now(); s.onload = function () { ready = true; play(); }; d.body.append(s);
         }
         frame.addEventListener('load', attach);
         var here = function () { try { return frame.contentWindow.location.pathname; } catch (e) { return ''; } };
@@ -85,7 +85,7 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
           return cur && cur.modes ? '<div class="v__modes" role="group" aria-label="Вид">' + cur.modes.map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (m[0] === mode) + '">' + m[1] + '</button>'; }).join('') + '</div>' : '';
         }
         function text() {
-          var t = '<h2>' + (cur ? cur.title : D.title) + '</h2><p>' + (cur ? cur.about : D.text) + '</p>', r = cur && cur.ruler ? '<button class="v__rule" type="button" data-ruler aria-pressed="' + ruler + '">' + (ruler ? 'Скрыть отступы' : 'Показать отступы') + '</button>' : '';
+          var t = '<h2>' + (cur ? cur.title : D.title) + '</h2>' + (cur ? cur.about.split('\n').map(function (l) { var m = l.match(/^(Задача|Было|Сделали|Лучше): (.*)$/); return m ? '<p class="v__ab"><b>' + m[1] + '</b>' + m[2] + '</p>' : '<p>' + l + '</p>'; }).join('') : '<p>' + D.text + '</p>'), r = cur && cur.ruler ? '<button class="v__rule" type="button" data-ruler aria-pressed="' + ruler + '">' + (ruler ? 'Скрыть отступы' : 'Показать отступы') + '</button>' : '';
           $('#about').innerHTML = '<div>' + t + '</div>' + (modes() || r ? '<div>' + modes() + r + '</div>' : '');
           $$('.v__item').forEach(function (a) { var on = !!cur && a.dataset.id === cur.id, v = a.querySelector('video'); a.setAttribute('aria-current', on); if (on) { v.play().catch(function () {}); } else v.pause(); });
           var p = cur || L[0]; $('#full').href = base + p.page + '/index.html'; $('#zip').href = base + p.page + '.zip'; $('#code').href = D.repo + '/tree/main/public/demos/' + p.code;
@@ -123,8 +123,8 @@ const data = g && g.changes.map(({ id, title, about, page, view, wide, modes, ru
   .v__tabs button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 15px; transition: background .2s; }
   .v__tabs button[aria-pressed='true'] { background: #fff; font-weight: 500; }
   .v__stage { flex: 1; min-height: 0; margin: 4px 32px 28px; display: flex; gap: 40px; align-items: flex-start; justify-content: center; }
-  .v__about { width: 300px; flex: none; padding-top: 24px; display: grid; gap: 24px; }
-  .v__about h2 { font-size: 28px; text-wrap: balance; } .v__about p { margin-top: 12px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+  .v__about { width: 300px; flex: none; padding-top: 24px; display: grid; gap: 24px; align-content: start; align-self: stretch; max-height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 24px; }
+  .v__about h2 { font-size: 28px; text-wrap: balance; } .v__about p.v__ab b { display: block; color: var(--text); font-size: 13px; font-weight: 500; } .v__about p { margin-top: 12px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
   .v__modes { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #fff; }
   .v__modes button { flex: 1; min-height: 52px; padding: 0 24px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 18px; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s; }
   .v__modes button[aria-pressed='true'] { background: var(--c-blue); color: #fff; }

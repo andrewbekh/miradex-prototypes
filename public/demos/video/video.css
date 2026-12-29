@@ -10,3 +10,11 @@
 @media (hover:hover){.vid:hover .play{transform:scale(1.08)}}
 @media (min-width:768px){.vids{grid-template-columns:1fr 1fr;gap:20px}}
 .gal:has(.vid[data-on])>.tag{display:none} /* бейдж скидки не перекрывает плеер */
+
+/* кнопка видео без вида кнопки браузера (рамка 2 px и тёмный фон) */
+.vid{padding:0;border:0;cursor:pointer}
+
+/* миниатюра видео в ленте галереи без вида кнопки браузера */
+.gal__thumb{padding:0;border:0;background:none;cursor:pointer}
+/* треугольник play сдвинут вправо сильнее, чем нужно для оптики: возвращаем на 5% ширины иконки */
+.play svg{transform:translateX(-5%)}

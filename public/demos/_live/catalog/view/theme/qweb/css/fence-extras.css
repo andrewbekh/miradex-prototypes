@@ -1,0 +1,60 @@
+.fence-extras{margin:0 0 24px;padding:16px;border-radius:8px;background:var(--greys-100,#f1f3f6);color:var(--greys-800,#28313b);font-size:14px;line-height:1.5}
+.fence-sr-only,.fence-extra-status:not(.is-error){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.fence-structure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:10px;border:0;padding:0;margin:0;min-width:0}
+.fence-structure label,.fence-switch{display:flex;align-items:center;gap:9px;cursor:pointer;font:inherit;font-weight:400;line-height:1.45;margin:0;min-width:0}
+.fence-structure input{appearance:none;-webkit-appearance:none;width:34px;height:20px;flex-shrink:0;position:relative;margin:0;padding:0;border:0;background:#cdd3dc;border-radius:12px;cursor:pointer;box-shadow:inset 0 0 0 1px #c7ced8;transition:background .18s}
+.fence-structure input:before{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #18202830;transition:transform .18s}
+.fence-structure input:checked{background:var(--primary-500,#7a9bff);box-shadow:none}.fence-structure input:checked:before{transform:translateX(14px)}
+.fence-structure input:focus-visible{outline:2px solid var(--primary-500,#7a9bff);outline-offset:3px}
+.fence-mask{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--greys-300,#d1d7e0);margin-top:14px;padding-top:14px}
+.fence-profile-link{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font:inherit;font-size:12px;font-weight:500;line-height:1.5;color:var(--primary-500,#7a9bff);text-decoration:underline;text-underline-offset:2px}
+.fence-profile-link:hover{color:var(--primary-700,#5674d5)}
+.fence-switch{position:relative}.fence-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.fence-switch__track{width:34px;height:20px;flex-shrink:0;background:#cdd3dc;border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px #c7ced8;transition:background .18s}
+.fence-switch__track:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #18202830;transition:transform .18s}
+.fence-switch input:checked+.fence-switch__track{background:var(--primary-500,#7a9bff);box-shadow:none}
+.fence-switch input:checked+.fence-switch__track:after{transform:translateX(14px)}
+.fence-switch input:focus-visible+.fence-switch__track{outline:2px solid var(--primary-500,#7a9bff);outline-offset:3px}
+.fence-extra-status:empty{display:none}.fence-extra-status.is-error{font-size:13px;margin-top:12px;color:#c53737}
+.main-product__form .fence-options-help>.form-calculator__row{margin-bottom:0;padding-bottom:0}
+.main-product__form .fence-options-help>.form-calculator__row>.form-calculator__col{padding-bottom:0}
+.main-product__form .fence-options-help>.fence-extras{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--greys-300,#d1d7e0);border-radius:0;background:transparent}
+.fence-card-kit{padding:16px;margin:0 0 var(--padding,24px);border:1px solid var(--greys-200,#e3e7ee);border-radius:8px;background:var(--white,#fff);color:var(--greys-700,#344054);font-size:14px;line-height:1.5}
+.fence-card-kit__header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fence-card-kit__title{font:inherit;font-size:15px;font-weight:500;line-height:1.4;color:var(--greys-800,#28313b);margin:0}
+.fence-card-kit__amount{flex-shrink:0;padding:3px 8px;border-radius:5px;background:var(--greys-100,#f1f3f6);color:var(--greys-700,#344054);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.fence-kit-extras:empty{display:none}.fence-kit-extras{margin-top:12px}.fence-card-kit .fence-kit-extras{margin-top:0}
+.fence-kit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px 16px;padding:7px 0;border-bottom:1px solid var(--greys-100,#f1f3f6);font-size:14px;line-height:1.5}
+.fence-kit-row:first-child{padding-top:0}.fence-kit-row:last-child{padding-bottom:0;border-bottom:0}
+.fence-kit-row__name{min-width:0;overflow-wrap:break-word;color:var(--greys-500,#667085)}
+.fence-kit-row__value{text-align:right;white-space:nowrap;color:var(--greys-700,#344054);font-weight:500;font-variant-numeric:tabular-nums}
+.fence-kit-row__details{display:block;margin-top:2px;color:var(--greys-500,#667085);font-size:12px;line-height:1.4}
+
+
+
+
+@media(max-width:1199px) and (min-width:768px){.fence-structure label{font-size:13px;gap:7px}}
+@media(max-width:575px){.fence-extras{padding:14px;margin-bottom:20px}.fence-structure{grid-template-columns:1fr;gap:14px}.fence-mask{align-items:flex-start;flex-wrap:wrap;gap:10px}.fence-profile-link{margin-left:43px}.fence-card-kit{padding:14px}.fence-card-kit__header{align-items:flex-start}.fence-card-kit__title{font-size:14px}.fence-kit-row{font-size:13px;gap:8px 12px}.fence-kit-row__details{font-size:11px}.fence-profile-fields{grid-template-columns:1fr}}
+
+/* Calculator kit rows follow the native .complect-item presentation.
+   The compact product-card .fence-card-kit intentionally keeps its own style. */
+.calculator-complect>.fence-kit-extras{margin-top:0}
+.calculator-complect .fence-kit-row{display:flex;align-items:flex-end;justify-content:space-between;position:relative;gap:0;padding:0;border:0;font-size:inherit;line-height:inherit;color:inherit;isolation:isolate}
+.calculator-complect .fence-kit-row:before{content:"";position:absolute;left:0;right:0;bottom:calc(.5*var(--padding));border-bottom:1px dotted var(--greys-400);z-index:-1}
+.calculator-complect .fence-kit-row__name,.calculator-complect .fence-kit-row__value{position:relative;z-index:1;background:var(--white);color:inherit}
+.calculator-complect .fence-kit-row__name{padding-right:calc(.5*var(--padding))}
+.calculator-complect .fence-kit-row__value{padding-left:calc(.5*var(--padding));font-weight:500;flex-shrink:0}
+.calculator-complect .fence-kit-row__details{font-size:inherit;line-height:inherit;color:inherit;margin:0}
+@media(max-width:767px){.calculator-complect .fence-kit-row{flex-direction:column;align-items:flex-start;margin-bottom:calc(.5*var(--padding))}.calculator-complect .fence-kit-row:last-child{margin-bottom:0}.calculator-complect .fence-kit-row:before{display:none}.calculator-complect .fence-kit-row__name,.calculator-complect .fence-kit-row__value{padding:0}}
+
+/* The descriptive card label wraps without shrinking the switch. */
+.main-product__form .fence-mask .fence-switch{flex:1 1 auto;min-width:0}
+.main-product__form .fence-switch__label{min-width:0;white-space:normal;overflow-wrap:break-word}
+@media(max-width:575px){.main-product__form .fence-mask{flex-wrap:wrap;gap:8px}.main-product__form .fence-mask .fence-switch{flex-basis:100%}.main-product__form .fence-mask .fence-profile-link{margin-left:43px}}
+
+/* Profile fields own their inline validation, using the native error wrapper. */
+.fence-profile .form-input.form-error>.form-control,.fence-profile .form-control[aria-invalid="true"]{border-color:var(--error-500,#e25252)!important;box-shadow:0 0 0 1px #e2525226}
+
+/* The caption and row gaps are not switch buttons. */
+.fence-extras .fence-structure label,.fence-extras .fence-switch{cursor:default}
+.fence-extras .fence-switch__track{cursor:pointer}

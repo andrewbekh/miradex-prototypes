@@ -1,0 +1,6 @@
+/* Только для показа: межстрочный 120% на всей странице (задача "Межстрочный 120%").
+   В режиме "Было" остаются интервалы сайта. */
+body:not(.was) :is(p,li,span,a,div,h1,h2,h3,h4,h5,dt,dd,td,th,label,b,strong,small,em,u,button,input,select,textarea,summary){line-height:1.2!important}
+/* Метки и наклейки на фото это элементы с высотой по строке, а не текст: оставляем им интервал сайта */
+body:not(.was) :is(.product__labels,.product__label,.product__label *){line-height:24px!important}
+body:not(.was) :is(.sticker-bottom,.sticker-bottom *){line-height:18px!important}

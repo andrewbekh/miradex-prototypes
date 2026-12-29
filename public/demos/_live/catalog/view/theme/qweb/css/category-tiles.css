@@ -1,0 +1,47 @@
+.category-tiles-section { padding-bottom: 16px; }
+.category-tiles { position: relative; margin-bottom: 16px; }
+.category-tiles__viewport { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.category-tiles__viewport.is-dragging, .category-tiles__viewport.is-dragging a { cursor: grabbing; user-select: none; }
+.category-tiles__viewport::-webkit-scrollbar { display: none; }
+.category-tiles__viewport:focus-visible { outline: 2px solid #7b97fa; outline-offset: 4px; }
+.category-tiles__track { display: flex; gap: 32px; width: max-content; }
+.category-tiles .category-tile { position: relative; display: block; flex: 0 0 176px; width: 176px; height: 200px; min-height: 0; margin: 0; padding: 11px; overflow: hidden; box-sizing: border-box; border-radius: 8px; background: #323638; color: #fff; text-decoration: none; scroll-snap-align: start; }
+.category-tiles .category-tile::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.5) 25%,rgba(0,0,0,.1) 65%,rgba(0,0,0,0)); transition: opacity .2s; }
+.category-tiles .category-tile::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg,rgba(0,0,0,.3),transparent 75%); opacity: 0; transition: opacity .2s; }
+.category-tiles .category-tile__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.category-tile__title { position: relative; z-index: 2; display: block; font-size: 24px; font-weight: 500; line-height: 1; overflow-wrap: anywhere; }
+.category-tile__thickness { display: block; white-space: nowrap; }
+.category-tile__badge { position: absolute; z-index: 2; bottom: 16px; left: 16px; max-width: calc(100% - 32px); display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid rgba(15,23,41,.08); border-radius: 32px; background: #fff; color: #222a34; font-size: 12px; font-weight: 500; line-height: 1; box-sizing: border-box; }
+/* Keep the flex slot separate from the replaced SVG image (Safari included). */
+.category-tile__badge > .category-tile__icon { display: flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 20px; min-width: 24px; padding: 0; margin: 0; }
+.category-tile__icon > img { display: block; flex: none; width: 20px; height: 20px; min-width: 20px; max-width: 20px; min-height: 20px; max-height: 20px; margin: 0; object-fit: contain; object-position: center; }
+/* Also keep older cached templates aligned during the template refresh. */
+.category-tile__badge > img { display: block; flex: 0 0 20px; width: 20px; height: 20px; min-width: 20px; max-width: 20px; min-height: 20px; max-height: 20px; margin: 0 2px; object-fit: contain; object-position: center; }
+.category-tile__badge > .category-tile__label, .category-tile__badge > span:not([class]) { min-width: 0; padding: 2px 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.category-tile:focus-visible { outline: 3px solid #7b97fa; outline-offset: -3px; }
+.category-tile:focus-visible .category-tile__title { text-decoration: underline; }
+.category-tiles__controls { position: absolute; z-index: 4; right: 0; top: -64px; display: flex; justify-content: flex-end; gap: 8px; }
+.category-tiles__controls[hidden] { display: none; }
+.category-tiles__controls button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(15,23,41,.08); border-radius: 50%; background: #fff; color: #222a34; cursor: pointer; }
+.category-tiles__controls button:disabled { opacity: .3; cursor: default; }
+@media (hover:hover) { .category-tile:hover .category-tile__title { text-decoration: underline; } .category-tiles .category-tile:hover .category-tile__image { transform: scale(1.08); } .category-tiles .category-tile:hover::after { opacity: 1; } }
+@media (max-width:767px) {
+  .category-tiles__track { gap: 12px; }
+  .category-tiles .category-tile { flex-basis: 140px; width: 140px; height: 160px; padding: 12px; }
+  .category-tile__title { font-size: 20px; }
+  .category-tile__thickness { opacity: .6; }
+  .category-tile__badge { bottom: 12px; left: 12px; max-width: calc(100% - 24px); font-size: 10px; }
+  .category-tiles__controls { display: none; }
+  .category-tiles__track.is-hinting { animation: category-tiles-hint 1.3s ease-in-out; }
+}
+@keyframes category-tiles-hint { 0%,100% { transform: translateX(0); } 45%,60% { transform: translateX(-48px); } }
+@media (prefers-reduced-motion:reduce) { .category-tiles .category-tile__image,.category-tiles .category-tile::after { transition: none; } .category-tiles__track.is-hinting { animation: none; } }
+
+/* All category headings use the child-row gap; only the top of a tile is shaded. */
+.category-tiles-section .title-block{margin-bottom:32px}
+.category-tiles .category-tile::before{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.35) 25%,transparent 65%);box-shadow:none}
+.category-tiles .category-tile::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 65%)}
+@media(max-width:767px){.category-tiles-section .title-block{margin-bottom:24px}}
+
+.category-tiles-heading > .title{margin-bottom:32px}
+@media(max-width:767px){.category-tiles-heading > .title{margin-bottom:24px}}

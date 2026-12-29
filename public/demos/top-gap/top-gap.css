@@ -1,0 +1,6 @@
+/* ПРЕДЛОЖЕНИЕ «Карточка товара: отступ от крошек до названия». На сайте так же:
+   у крошек 24 px снизу, у секции товара ещё 48 px сверху, вместе 72 px пустоты. Оставляем 24 px */
+body:not(.was) .container:has(> .breadcrumbs) ~ section.section--notop{padding-top:0!important}
+/* Над названием больше, чем под ним: название относится к тому, что ниже */
+body:not(.was) .container:has(> .breadcrumbs) > .breadcrumbs{padding-bottom:40px!important}
+body:not(.was) .main-product__title:has(~ div .anchors){margin-bottom:8px!important}

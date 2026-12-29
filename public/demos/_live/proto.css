@@ -1,0 +1,148 @@
+/* Только для показа: баннер cookie в прототипе не нужен */
+#cookie-consent{display:none!important}
+
+/* правка «Телефон: строка поверх шапки» (header-overlap): строка «Партньорство | Заяви обаждане» уходит под липкую шапку на всех страницах */
+body:not(.was) .refresh-mobile-links{z-index:9}
+
+/* ПРЕДЛОЖЕНИЕ «Телефон: текст кнопок» (btn-text): на телефоне у части кнопок сайта текст 12 px, его трудно читать.
+   Ставим 16 px, как у основной кнопки сайта на телефоне (.btn-mobile-default). Кнопки-значки не трогаем.
+   Плитки разделов внизу страницы (две в ряд) получают 14 px, малый размер кнопки сайта: 16 px не помещается в строку. */
+@media (max-width:767px){body:not(.was) .btn:not(.btn--icon):not(.home-blog__prev):not(.home-blog__next):not(.social-callback__btn):not(.btn--fluid.btn--2xl){font-size:16px}body:not(.was) .btn.btn--2xl.btn--fluid{font-size:14px}}
+
+/* без анимаций появления: всё видно сразу. Анимации сайта (AOS, data-aos) и выезд шапки */
+[data-aos]{opacity:1!important;transform:none!important;transition:none!important}
+.hdr-free.past .hdr{animation:none!important}
+/* btn-text: кнопка баннера «Ръководство за монтаж» у сайта шириной 190 px, текст переносится в две строки. Ширина по тексту, одна строка */
+@media (max-width:767px){body:not(.was) .catbanner .btn{width:auto;max-width:100%;white-space:nowrap}}
+/* btn-text: две кнопки галереи («Ръководство по цветове», «Отидете в галерия») на 16 px не помещались и вставали столбиком. В ряд, ширина по тексту, вместе на всю строку, 14 px */
+@media (max-width:767px){body:not(.was) .gallery-feature__actions{flex-wrap:nowrap;gap:8px}body:not(.was) .gallery-feature__actions .btn{flex:1 1 auto;min-width:0;padding-inline:8px!important;font-size:14px!important;white-space:nowrap;justify-content:center;text-align:center}}
+/* кнопка чата: иконка строго по центру круга на всех страницах. Раньше центрировалась высотой строки, и наши правила шрифта сдвигали её вверх за край круга */
+.social-callback__btn{display:flex!important;align-items:center;justify-content:center;padding:0!important;line-height:1!important;overflow:hidden}
+.social-callback__btn svg{display:block;flex:none;margin:0!important}
+/* «Карточки без тени» на всех страницах: карточки товаров, плитки, белые блоки. Белое на сером фоне, без тени */
+body:not(.was) :is(a.product,.product,.info-block,.block-manufacturing,.category-tile){box-shadow:none!important}
+/* карточка товара: метка покрытия 12 px от края фото, цена сразу под названием */
+@media (max-width:767px){
+  body:not(.was) .product .product__image > .sticker-bottom{left:12px!important;bottom:12px!important;top:auto!important}
+  body:not(.was) .product .templatedvfg2{margin-top:12px!important}
+}
+/* после «Свързани продукти» две секции подряд давали 96 px до описания: оставляем 48 */
+body:not(.was) section:has(.product) + section.attribute-section{padding-top:0!important}
+/* карточка товара: отступы вокруг линии перед «Свързани продукти» */
+body:not(.was) section.section--notop.section--border.main-product{padding-bottom:32px!important}
+body:not(.was) section.section--notop.section--border.main-product + section.section{padding-top:32px!important}
+body:not(.was) section.section--notop.section--border.main-product + section.section .title-block{margin-bottom:24px!important}
+/* главное фото карточки: квадрат на всю ширину слайда, без белой полосы сбоку */
+body:not(.was) .slider-main-product__slide{padding-bottom:0!important;aspect-ratio:1/1}
+/* плашка «Двулицев»: круг ровный, слева столько же, сколько сверху, текст дальше от иконки */
+body:not(.was) .sticker-bottom.main-product__labels_bottom{gap:6px!important;padding:3px 10px 3px 3px!important}
+body:not(.was) .sticker-bottom.main-product__labels_bottom img{flex:none;width:20px!important;height:20px!important;margin:0!important;object-fit:contain}
+/* характеристики: не сворачиваются, поэтому без белой подложки, строками с точками до значения */
+body:not(.was) .info-block:has(> .main-product__params){background:none!important;padding:0!important;box-shadow:none!important;border:0!important}
+body:not(.was) .main-product__params .complect-item{display:flex!important;align-items:baseline;gap:8px;margin:0!important;padding:0!important}
+body:not(.was) .main-product__params .complect-item + .complect-item{margin-top:12px!important}
+body:not(.was) .main-product__params .complect-item::after{content:"";order:1;flex:1 1 16px;min-width:16px;border-bottom:1px dotted var(--greys-300,#d0d5dd);transform:translateY(-4px)}
+body:not(.was) .main-product__params .complect-item__title{order:0;flex:0 1 auto;padding:0!important;background:none!important;font-size:16px;line-height:24px;color:var(--greys-500,#667085)}
+body:not(.was) .main-product__params .complect-item__value{order:2;flex:0 1 45%;max-width:45%;text-align:right;font-size:16px;line-height:24px;font-weight:600;color:var(--greys-900,#222a34);margin:0!important}
+/* от характеристик до баннера монтажа: 48 px, а не 96 */
+body:not(.was) .attribute-section + .installproduct_innerwrap{padding-top:0!important}
+/* баннеры: заголовок без лишнего межстрочного сверху, поле сверху на глаз равно полям слева и снизу */
+body:not(.was) .catbanner .btitle{text-box:trim-start cap alphabetic}
+body:not(.was) .main-product__params .complect-item{flex-direction:row!important;flex-wrap:nowrap!important;position:static!important}
+body:not(.was) .main-product__params .complect-item::before{display:none!important}
+body:not(.was) .main-product__params .complect-item__title{width:auto!important;max-width:55%}
+body:not(.was) .main-product__params .complect-item__value{background:none!important;padding:0!important;width:auto!important}
+/* карточка товара: у каждой секции сайта 48 px сверху и снизу, между блоками выходило 96. Оставляем 48: верхний отступ только у первой секции */
+body:not(.was):has(.main-product) main section.section ~ section.section{padding-top:0!important}
+/* характеристики: без точек, линии между строками */
+body:not(.was) .main-product__params .complect-item::after{display:none!important}
+body:not(.was) .main-product__params .complect-item{justify-content:space-between;align-items:flex-start!important;gap:16px;padding:12px 0!important}
+body:not(.was) .main-product__params .complect-item + .complect-item{margin-top:0!important;border-top:1px solid var(--greys-200,#eaecf0)}
+body:not(.was) .main-product__params .complect-item:first-child{padding-top:0!important}
+body:not(.was) .main-product__params .complect-item:last-child{padding-bottom:0!important}
+/* карточка товара: все текстовые списки с воздухом между пунктами */
+body:not(.was):has(.main-product) main ul:not([class]) > li{line-height:1.5!important}
+body:not(.was):has(.main-product) main ul:not([class]) > li + li{margin-top:12px!important}
+/* телефон: характеристики не прилипают к плиткам документов */
+body:not(.was) .dt{margin-bottom:0!important}
+@media (max-width:767px){body:not(.was) .info-block:has(> .main-product__params){margin-top:16px!important}}
+/* гарантия и доставка: иконка по строке заголовка, текст сразу под заголовком */
+body:not(.was) .main-product__delivery{position:relative;padding:16px 16px 16px 48px!important;line-height:20px!important}
+body:not(.was) .main-product__delivery > .main-product__delivery-icon{position:absolute!important;left:16px!important;top:14px!important;margin:0!important}
+body:not(.was) .main-product__delivery > b{display:block;margin:0 0 4px!important;line-height:20px;font-size:14px}
+body:not(.was) .main-product__delivery > b + br{display:none}
+/* подсказка у цены: ссылка своей строкой, вровень с вопросом (у сайта отступ 5 px и пробел перед ссылкой) */
+body:not(.was) .main-product__help .title a{display:block;width:fit-content;margin:2px 0 0!important}
+/* гарантия и доставка: белые карточки, не как голубой баннер выше; на телефоне две в ряд, иконка сверху */
+body:not(.was) .main-product__delivery{background:#fff!important;box-shadow:inset 0 0 0 1px var(--greys-200,#eaecf0)}
+@media (max-width:767px){
+  body:not(.was) .row:has(> .col-12 > .main-product__delivery){display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0!important}
+  body:not(.was) .row:has(> .col-12 > .main-product__delivery) > .col-12{width:auto!important;max-width:none!important;padding:0!important;margin:0!important}
+  body:not(.was) .main-product__delivery{height:100%;padding:16px!important}
+  body:not(.was) .main-product__delivery > .main-product__delivery-icon{position:static!important;display:block;margin:0 0 12px!important}
+}
+@media (max-width:767px){
+  body:not(.was) .main-product__delivery > .main-product__delivery-icon{box-sizing:border-box;width:40px!important;height:40px!important;padding:10px;border-radius:50%;background:var(--blue-soft,#eef2ff)}
+}
+/* монтаж: баннер не слипается с видео, кнопка в одну строку */
+body:not(.was) .installproduct_inner > div:has(> .vids){margin-top:16px!important}
+body:not(.was) .catbanner .btn{white-space:nowrap;width:auto!important;max-width:none!important}
+/* футер на телефоне: копирайт по центру, как иконки над ним */
+@media (max-width:767px){body:not(.was) .footer__copy{text-align:center!important;width:100%}}
+/* список городов: ссылки стоят без пробелов, строка не переносилась и уходила за край экрана */
+body:not(.was) .citylinks{display:flex;flex-wrap:wrap;gap:4px 12px}
+/* заголовок секции с кнопкой справа: кнопка не ломается на две строки и не липнет к заголовку */
+body:not(.was) .title-block:has(> .title-block__btn){gap:16px}
+body:not(.was) .title-block > .title{min-width:0}
+body:not(.was) .title-block > .title-block__btn{flex:none}
+body:not(.was) .title-block > .title-block__btn .btn{white-space:nowrap}
+/* сравнение покрытий на планшете: в две колонки названия покрытий обрезались, до 992 px по одной в ряд */
+@media (min-width:768px) and (max-width:991px){body:not(.was) .calculator-buttons .col-md-6{flex:0 0 100%;max-width:100%}}
+
+/* планшет 768 до 1099: карточки категорий не влезали (текст наезжал на картинку), под ними узкая колонка действий и пустота. Три равные карточки, баннер на всю ширину, действия в ряд */
+@media (min-width:768px) and (max-width:1099px){
+  body:not(.was) .home-hero__grid{display:flex!important;flex-direction:column;gap:16px}
+  body:not(.was) .home-hero__categories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+  body:not(.was) .home-hero__category{height:200px!important;padding:16px!important}
+  body:not(.was) .home-hero__category .home-hero__copy,body:not(.was) .home-hero__category--1 .home-hero__copy{position:relative;z-index:1;width:100%!important;max-width:none!important;height:auto!important;justify-content:flex-start!important;gap:6px!important}
+  body:not(.was) .home-hero__category .home-hero__title,body:not(.was) .home-hero__category--1 .home-hero__title{font-size:20px!important;line-height:1.1!important;max-width:none!important}
+  body:not(.was) .home-hero__category .home-hero__mobile-break{display:inline}
+  body:not(.was) .home-hero__category .home-hero__cta{font-size:14px!important}
+  body:not(.was) .home-hero__category img{top:auto!important;left:auto!important;right:0!important;bottom:0!important;width:100%!important;height:110px!important;max-width:none!important;object-fit:contain!important;object-position:right bottom!important;clip-path:none!important}
+  body:not(.was) .home-hero__banner{width:100%}
+  body:not(.was) .home-hero__actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:12px}
+  body:not(.was) .home-hero__action{min-height:120px}
+}
+/* реквизиты в футере: каждая группа отдельно, подпись маленькая серая сверху, значение под ней */
+body:not(.was) .footer__slogan{font-size:14px;line-height:20px}
+body:not(.was) .footer__slogan > p{margin:0 0 16px}
+body:not(.was) .footer__slogan > ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+body:not(.was) .footer__slogan li{margin:0;padding:0}
+body:not(.was) .footer__slogan li > strong{display:block;margin-bottom:2px;font-size:12px;line-height:16px;font-weight:500;color:var(--greys-500,#667085)}
+body:not(.was) .footer__slogan li > strong + br{display:none}
+body:not(.was) .footer__slogan li:first-child > strong{display:inline;font-size:inherit;color:inherit;font-weight:600}
+/* телефон: в заголовке секции кнопка становится ссылкой со стрелкой, заголовку хватает места; межстрочный 24 вместо 28 */
+@media (max-width:767px){
+  body:not(.was) .title-block:has(> .title-block__btn){align-items:baseline}
+  body:not(.was) .title-block:has(> .title-block__btn) > .title{line-height:24px!important}
+  body:not(.was) .title-block > .title-block__btn .btn{height:auto!important;min-height:0!important;padding:10px 0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--primary-500,#7a8fff)!important;font-size:14px!important;line-height:20px!important;font-weight:500!important;gap:4px}
+  body:not(.was) .title-block > .title-block__btn .btn svg{width:16px;height:16px}
+}
+/* карточка товара: линия между товаром и «Свързани продукти» не нужна, секции и так разделены отступом */
+body:not(.was) section.section--border.main-product::before{display:none!important}
+/* карточки товаров: новая и старая цена на одной базовой линии */
+body:not(.was) .products-item__price{align-items:baseline!important}
+/* плашка покрытия на карточке: кружок с теми же отступами слева, что сверху и снизу */
+body:not(.was) .sticker-bottom.product__category_label:has(> img){gap:6px;padding:3px 10px 3px 3px}
+body:not(.was) .sticker-bottom.product__category_label > img{flex:none;width:20px;height:20px}
+/* карточки товаров в ленте одной высоты: цена прижата к низу, лишнее место уходит над ценой, а не под неё */
+body:not(.was) a.product:has(> .product__content){display:flex!important;flex-direction:column}
+body:not(.was) a.product > .product__content{flex:1 1 auto;display:flex!important;flex-direction:column!important}
+body:not(.was) a.product > .product__content > .templatedvfg2{margin-top:auto!important;padding-top:12px}
+/* карточки товаров: от подписи до цены 12 px (было 8 + 12 + 12, около 30 px) */
+body:not(.was) a.product > .product__content > .templatedvfg1{margin-bottom:0!important}
+body:not(.was) a.product > .product__content > .templatedvfg2{padding-top:0!important;margin-top:max(12px,auto)}
+body:not(.was) a.product > .product__content > .templatedvfg1 + .templatedvfg2{margin-top:auto!important}
+body:not(.was) a.product > .product__content > .templatedvfg1{padding-bottom:12px}
+/* лента категорий на главной листается только вбок */
+body:not(.was) .gallery-home-categories{overflow-y:hidden}

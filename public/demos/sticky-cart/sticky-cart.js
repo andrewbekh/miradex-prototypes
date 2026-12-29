@@ -18,7 +18,8 @@
   // считаем при прокрутке, а не через IntersectionObserver: при резком переходе вниз он пропускает момент, когда кнопка ушла вверх
   let on = null;
   const check = () => {
-    const now = main.getBoundingClientRect().bottom < 0; if (now === on) return; on = now;
+    const ph = (document.querySelector('.main-product__images .slider-main-product') || document.querySelector('.main-product__images')) || main; /* появляется, когда название и фото товара ушли под шапку */
+    const now = ph.getBoundingClientRect().bottom < (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0); if (now === on) return; on = now;
     bar.classList.toggle('on', on);
     document.documentElement.style.setProperty('--stick', on ? bar.offsetHeight + 'px' : '0px');
   };

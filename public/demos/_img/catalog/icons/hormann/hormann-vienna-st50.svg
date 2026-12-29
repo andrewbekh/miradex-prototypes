@@ -1,0 +1,21 @@
+<svg width="2000" height="1900" viewBox="0 0 2000 1900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_83_220)">
+<path d="M360 0H290V1600H360V0Z" fill="#7A9BFF"/>
+<path d="M530 0H460V1600H530V0Z" fill="#7A9BFF"/>
+<path d="M700 0H630V1600H700V0Z" fill="#7A9BFF"/>
+<path d="M870 0H800V1600H870V0Z" fill="#7A9BFF"/>
+<path d="M1210 0H1140V1600H1210V0Z" fill="#7A9BFF"/>
+<path d="M1040 0H970V1600H1040V0Z" fill="#7A9BFF"/>
+<path d="M1550 0H1480V1600H1550V0Z" fill="#7A9BFF"/>
+<path d="M1380 0H1310V1600H1380V0Z" fill="#7A9BFF"/>
+<path d="M1720 0H1650V1600H1720V0Z" fill="#7A9BFF"/>
+<path d="M2000 0H1800V1900H2000V0Z" fill="#7A9BFF"/>
+<path d="M200 0H0V1900H200V0Z" fill="#7A9BFF"/>
+<path d="M1800 1600H200V1700H1800V1600Z" fill="#7A9BFF"/>
+</g>
+<defs>
+<clipPath id="clip0_83_220">
+<rect width="2000" height="1900" fill="white"/>
+</clipPath>
+</defs>
+</svg>

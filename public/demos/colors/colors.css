@@ -4,7 +4,7 @@
 .colors__head span{font-weight:400;color:var(--grey);text-align:right}
 .colors__tabs{display:flex;gap:8px;overflow:auto hidden;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
 .colors__tabs::-webkit-scrollbar{display:none}
-.colors__tab{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:#eceff3;color:var(--ink);font-size:14px;transition:background .2s,color .2s}
+.colors__tab{flex:none;min-height:40px;padding:0 14px;border-radius:var(--r-s);border:0;background:#eceff3;color:var(--ink);font-size:14px;transition:background .2s,color .2s}
 .colors__tab[aria-pressed=true]{background:var(--blue);color:#fff}
 .colors__list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .colors__tile{position:relative;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;background:#fff}
@@ -22,3 +22,11 @@
 .colors__cover s{display:block;font-weight:400;font-size:13px;color:var(--grey)}
 @media (hover:hover){.colors__tile:hover img{transform:scale(1.08)}.colors__tile[aria-current=true]:hover img{transform:scale(.82)}}
 @media (min-width:960px){.colors__list{grid-template-columns:repeat(7,1fr)}.colors__tabs{margin:0;padding:0}}
+/* покрытия одним списком: без зазоров, между строками серая линия; у выбранной строки линий сверху и снизу нет */
+.colors__covers{gap:0;background:#fff;border-radius:var(--r-m)}
+.colors__cover{position:relative;background:none}
+.colors__cover + .colors__cover::before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--line);pointer-events:none}
+.colors__cover[aria-current=true]::before,.colors__cover[aria-current=true] + .colors__cover::before{display:none}
+/* скругление только по краям списка: строки прямые, углы списка обрезают выбранную строку */
+.colors__covers{overflow:hidden}
+.colors__cover{border-radius:0}

@@ -11,7 +11,7 @@
 .was .form-calculator__row{row-gap:0}
 
 /* Карточка товара: межстрочный */
-.was{--lh-short:1.5}
+.was[data-page=product],.was [data-page=product]{--lh:1.5}
 
 /* линейка отступов */
 .sh-gap{position:absolute;z-index:60;background:rgb(209 88 79/.24);pointer-events:none}

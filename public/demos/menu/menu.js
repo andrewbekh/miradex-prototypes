@@ -1,5 +1,8 @@
 (function () {
-  const S = window.Shop, root = document.createElement('div'); document.body.prepend(root);
+  /* На странице сайта (menu/live.html, главная) новое меню встаёт на место шапки сайта .header-main и .header-mobile,
+     вся страница под ней остаётся как на сайте. В режиме "Было" видна шапка сайта. */
+  const S = window.Shop, site = document.querySelector('.header-main'), root = document.createElement('div');
+  if (site) { root.className = 'lv-mn'; (document.querySelector('.header-mobile') || site).before(root); } else document.body.prepend(root);
   /* [название, короткое имя для рейки, картинка, подразделы [название, картинка]]. Картинки: _page/menu/<имя>.jpg и .svg */
   const cat = [
     ['Метални огради', [
@@ -24,7 +27,7 @@
   const pic = (n) => `<img src="${S.root}menu/${n}.jpg" width="120" height="120" alt="" loading="lazy">`;
   const tile = ([t, i]) => `<a class="tl" href="#">${pic(i)}<span>${t}</span></a>`;
   const flat = cat.flatMap(([, l]) => l);
-  const nav = [['Галерия'], ['Калкулатор'], ['Полезна информация', ['За видовете огради', 'Монтажни инструкции', 'Често задавани въпроси', 'Варианти за приложение', 'Каталог по цветове', 'Видове монтаж', 'Блог']], ['За нас', ['Компания', 'Производство', 'Отзиви', 'Контакти']], ['Сътрудничество']];
+  const nav = [['Галерия'], ['Калкулатор'], ['Полезна информация', ['За видовете огради', 'Монтажни инструкции', 'Често задавани въпроси', 'Варианти за приложение', 'Каталог по цветове', 'Видове монтаж', 'Блог']], ['За нас', ['Компания', 'Производство', 'Отзиви', 'Контакти']], ['Партньорство']];
   const phone = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
   const a = (t) => `<a href="#">${t}</a>`;
   root.innerHTML = `<header class="mn"><div class="wrap mn__in"><a class="mn__logo" href="#"><img src="${S.root}logo.svg" alt="MIRADEX"></a>
@@ -34,8 +37,8 @@
     <div class="mega" hidden><div class="wrap mega__in"><div class="mega__l" role="tablist" aria-orientation="vertical">${cat.map(([t, l]) => `<b>${t}</b>` + l.map((x) => `<button type="button" role="tab" data-c="${flat.indexOf(x)}"><img src="${S.root}menu/${x[2]}.svg" width="24" height="24" alt="">${x[0]}</button>`).join('')).join('')}</div><div class="mega__r" role="tabpanel"></div></div></div></header>
     <div class="dr" role="dialog" aria-modal="true" aria-label="Меню"><div class="dr__h"><img src="${S.root}logo.svg" alt="MIRADEX" width="120"><button class="dr__x" type="button" aria-label="Затвори">&times;</button></div>
       <div class="dr__v"><div class="dr__rail" role="tablist" aria-orientation="vertical" aria-label="Раздели">${flat.map((x, i) => `<button type="button" role="tab" data-c="${i}">${pic(x[2])}<span>${x[1]}</span></button>`).join('')}<button type="button" role="tab" data-c="info"><i>i</i><span>Инфо</span></button></div><div class="dr__pane" role="tabpanel"></div></div>
-      <div class="dr__f"><a class="btn btn--soft" href="tel:+359899000915">Обади се</a><a class="btn" href="../catalog/index.html">Всички огради</a></div></div>
-    <main class="wrap" style="padding-top:32px"><h1 class="pd__title" style="margin-bottom:16px">Ограда Sigma</h1><div class="grid">${S.products.slice(0, 12).map((p) => S.card(p)).join('')}</div></main>` + S.footer();
+      <div class="dr__f"><a class="btn btn--soft" href="tel:+359899000915">Обади се</a><a class="btn" href="../catalog/index.html">Всички огради</a></div></div>` + (site ? '' : `
+    <main class="wrap" style="padding-top:32px"><h1 class="pd__title" style="margin-bottom:16px">Ограда Sigma</h1><div class="grid">${S.products.slice(0, 12).map((p) => S.card(p)).join('')}</div></main>` + S.footer());
 
   /* строка: что не влезло, уходит в "Още" */
   const bar = S.$('.mn__nav'), items = S.$$('.mn__nav>[data-i]'), more = S.$('[data-more]'), md = S.$('.drop', more);
@@ -52,7 +55,7 @@
   }
   const mega = S.$('.mega'), mc = S.$('.mn__cat');
   function closeAll(keep) { S.$$('.mn .chev').forEach((b) => { if (b === keep) return; b.setAttribute('aria-expanded', 'false'); if (b !== mc) b.nextElementSibling.hidden = true; }); if (keep !== mc) mega.hidden = true; }
-  const all = (x) => `<a class="btn" href="../catalog/index.html">Виж всички</a>`;
+  const all = (x) => `<a class="mn-all" href="../catalog/index.html" aria-label="Всички: ${x[0]}">Всички<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 10h11.6M10.8 5l5 5-5 5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`; // ссылка на всю категорию рядом с заголовком, не синяя кнопка
   function show(i) { S.$$('.mega__l button').forEach((b) => { const on = +b.dataset.c === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); const x = flat[i]; S.$('.mega__r').innerHTML = `<div class="mega__h"><h3>${x[0]}</h3>${all(x)}</div><div class="tls">${(x[3].length ? x[3] : [[x[0], x[2]]]).map(tile).join('')}</div>`; S.$('.mega__r').scrollTop = 0; }
   show(0);
   const list = S.$('.mega__l');
@@ -64,7 +67,7 @@
   function pick(k) {
     S.$$('button', rail).forEach((b) => { const on = b.dataset.c === String(k); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     const x = flat[k];
-    pane.innerHTML = x ? `<h3>${x[0]}</h3>${all(x)}<div class="tls">${(x[3].length ? x[3] : [[x[0], x[2]]]).map(tile).join('')}</div>` : nav.map(([t, l]) => (l ? `<b>${t}</b>${l.map(a).join('')}` : a(t))).join('');
+    pane.innerHTML = x ? `<div class="mega__h"><h3>${x[0]}</h3>${all(x)}</div><div class="tls">${(x[3].length ? x[3] : [[x[0], x[2]]]).map(tile).join('')}</div>` : nav.map(([t, l]) => (l ? `<b>${t}</b>${l.map(a).join('')}` : a(t))).join('');
     pane.classList.toggle('info', !x); pane.scrollTop = 0;
   }
   pick(0);

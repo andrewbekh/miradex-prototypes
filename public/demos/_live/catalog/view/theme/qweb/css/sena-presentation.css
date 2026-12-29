@@ -1,0 +1,14 @@
+.sena-calculator .sena-fixed-width { display:flex; align-items:center; min-height:48px; font-size:22px; font-weight:600; }
+@media (min-width:992px) { [data-sena-calculator].sena-calculator .sena-size > .form-calculator__col { flex:0 0 33.333333%; max-width:33.333333%; } }
+
+/* Match the ordinary calculator finish buttons, including hover/focus states. */
+.sena-calculator .calculator-buttons .btn-cart .btn.calc_btnhasback {
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, .4);
+}
+.sena-calculator .calculator-buttons .btn-cart .btn.calc_btnhasback svg {
+  color: inherit;
+}
+
+.sena-calculator [data-sena-choice-cover][hidden] { display: none !important; }
+.sena-calculator .sena-cover-buttons { margin-bottom: var(--padding); }
