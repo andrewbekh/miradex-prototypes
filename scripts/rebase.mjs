@@ -23,6 +23,8 @@ for (const f of files) {
   const src = readFileSync(f, 'utf8');
   let out = f.endsWith('.html') ? src.replace(attr, `$1${base}/`) : src;
   out = out.replace(cssUrl, `$1${base}/`);
+  // all other places with our own folders: srcset, data-src, inline styles and strings built in scripts (images of related products, cards)
+  out = out.replace(/(["'`\s,(=])\/(demos|previews|fonts)\//g, `$1${base}/$2/`);
   if (out !== src) { writeFileSync(f, out); changed++; }
 }
 console.log(`rebase: ${changed} files prefixed with ${base}`);
