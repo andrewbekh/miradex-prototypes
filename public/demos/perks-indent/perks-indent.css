@@ -1,5 +1,5 @@
 /* ПРЕДЛОЖЕНИЕ «Плашки под описанием по краю». На сайте так же: правило для списков в тексте (.main-product-text ul, отступ слева 40 px) задевает и плашки преимуществ */
 body:not(.was) .main-product-text ul.items-like{padding-left:0;padding-right:0}
-/* пункты описания: воздух между пунктами и строками */
-body:not(.was) .main-product-text ul:not(.items-like) > li{line-height:24px!important}
+/* пункты описания: межстрочный 120% как во всём тексте (решение Бекха), воздух между пунктами 12 px */
+body:not(.was) .main-product-text ul:not(.items-like) > li{line-height:1.2!important}
 body:not(.was) .main-product-text ul:not(.items-like) > li + li{margin-top:12px!important}

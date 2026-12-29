@@ -61,7 +61,7 @@ body:not(.was) .main-product__params .complect-item + .complect-item{margin-top:
 body:not(.was) .main-product__params .complect-item:first-child{padding-top:0!important}
 body:not(.was) .main-product__params .complect-item:last-child{padding-bottom:0!important}
 /* карточка товара: все текстовые списки с воздухом между пунктами */
-body:not(.was):has(.main-product) main ul:not([class]) > li{line-height:1.5!important}
+body:not(.was):has(.main-product) main ul:not([class]) > li{line-height:1.2!important} /* 120% как во всём тексте, решение Бекха */
 body:not(.was):has(.main-product) main ul:not([class]) > li + li{margin-top:12px!important}
 /* телефон: характеристики не прилипают к плиткам документов */
 body:not(.was) .dt{margin-bottom:0!important}
