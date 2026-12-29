@@ -25,6 +25,8 @@ for (const f of files) {
   out = out.replace(cssUrl, `$1${base}/`);
   // all other places with our own folders: srcset, data-src, inline styles and strings built in scripts (images of related products, cards)
   out = out.replace(/(["'`\s,(=])\/(demos|previews|fonts)\//g, `$1${base}/$2/`);
+  // file names saved on a Mac keep "i" plus a combining breve, git stores them as one letter "ĭ": the links must ask for the same name
+  out = out.replace(/i\u0306/g, '\u012d').replace(/i%CC%86/gi, '%C4%AD');
   if (out !== src) { writeFileSync(f, out); changed++; }
 }
 console.log(`rebase: ${changed} files prefixed with ${base}`);
